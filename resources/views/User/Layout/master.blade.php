@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>@yield('title')</title>
+    @include('User.Shared.header.head-link')
+</head>
+
+<body id="top">
+    <!-- header start -->
+    @include('User.Shared.header.header')
+    <!-- header end -->
+
+    @yield('content')
+
+    <!-- footer section start  -->
+    @include('User.Shared.footer.footer')
+    <!-- footer section end  -->
+</body>
+    @include('User.Shared.footer.foot-link')
+    @yield('script')
+</html>

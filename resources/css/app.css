@@ -1,0 +1,304 @@
+@import url("https://fonts.googleapis.com/css2?family=Fira+Sans&family=IBM+Plex+Sans:wght@300&family=Nunito&display=swap");
+
+* {
+  box-sizing: border-box;
+  font-family: "Nunito", sans-serif;
+}
+
+body {
+  background-color: rgb(230, 230, 230);
+}
+
+.searchbox {
+  width: 300px;
+}
+
+.category-active {
+  background-color: rgba(108, 108, 108, 0.5);
+  border-radius: 25px !important;
+  box-shadow: 0px 2px 7px -3px black;
+}
+
+.profile-img {
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 50%;
+  outline: 2px solid white;
+}
+
+.product-card {
+  width: 350px;
+  overflow-x: hidden;
+}
+
+.product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.book-img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+}
+
+.owned-card {
+  width: 150px;
+}
+
+.mybooks-card {
+  width: 30%;
+}
+
+.mybooks-link {
+  display: inline-block;
+  height: 100%;
+}
+
+.mybooks-details-span {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  padding-top: 50%;
+  background-color: rgba(0, 0, 0, 0.85);
+  color: rgba(255, 255, 255, 0.8);
+  opacity: 0;
+  transition: 0.2s;
+}
+
+.mybooks-link:hover .mybooks-details-span {
+  opacity: 100%;
+}
+
+.top-btn {
+  background-color: rgb(255, 220, 0);
+  color: black;
+  width: 40px;
+  height: 40px;
+  z-index: 99;
+}
+
+.footer-navlink {
+  font-size: 14px;
+}
+
+.bg-profile {
+  background-color: rgb(20, 20, 20);
+}
+
+.cart-img {
+  width: 100px;
+}
+
+.features-img {
+  height: 200px;
+}
+
+.book-btn {
+  padding: 5px;
+}
+
+.form-carousel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.edit-profile-img {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.details-img {
+  width: 80%;
+}
+
+.review-profile {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 8px 18px;
+}
+
+.home-section-books-btn-group {
+  transition: 0.3s;
+}
+
+.home-section-books:hover .home-section-books-btn-group {
+  transform: translateY(-100%);
+}
+
+.filter-links:hover {
+  color: black !important;
+}
+
+.author-profile-img,
+.author-detail-img {
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  object-position: center;
+}
+
+.banner-slide-img {
+  aspect-ratio: 5/1;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-slide-img {
+  aspect-ratio: 3/1;
+  object-fit: cover;
+  object-position: center;
+}
+
+.wishlist-img {
+  width: 100px;
+}
+
+/* admin login */
+
+.admin-login-container {
+  width: 50%;
+}
+
+.admin-input {
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(0, 144, 200, 0.5);
+  color: rgba(255, 255, 255, 0.5);
+  padding-bottom: 5px;
+}
+
+.admin-input:focus {
+  outline: none;
+}
+
+/* admin login */
+
+@media (max-width: 1200px) {
+  .product-card {
+    width: 47%;
+  }
+}
+
+@media (max-width: 992px) {
+  .top-notch {
+    font-size: 12px;
+  }
+  .owned-card,
+  .mybooks-card {
+    width: 40%;
+  }
+}
+
+@media (max-width: 768px) {
+  .mybooks-card {
+    width: 90%;
+  }
+
+  .owned-card {
+    width: 47%;
+  }
+
+  .hero-text {
+    font-size: 14px;
+  }
+
+  .author-details-text {
+    font-size: 16px;
+    width: 130px;
+  }
+
+  .author-details-head {
+    font-size: 15px;
+  }
+}
+
+.cart-name {
+  max-width: 300px;
+}
+
+.table-product-img {
+  max-width: 100px;
+}
+
+@media (max-width: 576px) {
+  .owned-card {
+    width: 100%;
+  }
+
+  .owned-img-div {
+    width: 70px;
+  }
+  .category-link {
+    font-size: 14px;
+  }
+
+  .product-card {
+    width: 90%;
+  }
+
+  .product-card button {
+    font-size: 12px;
+  }
+  .cart-img {
+    width: 80px;
+  }
+  .cart-name {
+    max-width: 70px;
+  }
+  .admin-table th,
+  .admin-table td {
+    padding: 5px 10px;
+  }
+
+  .banner-slide-img {
+    aspect-ratio: 5/2;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .author-profile-name {
+    font-size: 16px;
+  }
+
+  .author-profile-info {
+    font-size: 14px !important;
+  }
+
+  .author-profile-desc {
+    font-size: 13px !important;
+  }
+
+  .author-table-text {
+    font-size: 14px;
+  }
+  .author-table-head {
+    font-size: 16px;
+  }
+
+  .hero-slide-img {
+    aspect-ratio: 1/1;
+  }
+
+  .category-text {
+    font-size: 14px !important;
+  }
+
+  .category-logo {
+    font-size: 20px !important;
+  }
+}
