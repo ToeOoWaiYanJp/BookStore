@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::name('user.')->group(function() {
+Route::name('user.')->middleware('updateOnlineStatus')->group(function() {
 
     //Login
 

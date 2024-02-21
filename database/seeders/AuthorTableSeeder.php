@@ -14,7 +14,7 @@ class AuthorTableSeeder extends Seeder
     public function run(): void
     {
         $records = [
-            ['id'=>1, 'name' => 'Htet Naing', 'description' => 'Become a web developer within one day.'],
+            ['id'=>1, 'name' => 'Htet Naing', 'image' =>'something', 'description' => 'Become a web developer within one day.'],
         ];
 
         Author::insert($records);

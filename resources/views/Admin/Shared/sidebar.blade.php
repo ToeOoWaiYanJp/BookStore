@@ -16,7 +16,7 @@
             </a>
         </div>
         <div>
-            <a href="index.php?users"
+            <a href="{{route('admin.user.index')}}"
                 class="text-center text-secondary text-decoration-none d-inline-block w-100 h-100 p-3">
                 User accounts
             </a>

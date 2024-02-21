@@ -66,5 +66,6 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'admin' => \App\Http\Middleware\Admin::class,
         'guestAdmin' => \App\Http\Middleware\NotLoginAdmin::class,
+        'updateOnlineStatus' => \App\Http\Middleware\updateOnlineStatus::class,
     ];
 }

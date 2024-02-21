@@ -20,6 +20,8 @@ return new class extends Migration
             $table->string('image')->nullable();
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
+            $table->timestamp('last_active_at')->default(now());
+            $table->boolean('banned')->default(false);
             $table->string('password');
             $table->rememberToken();
             $table->timestamps();
