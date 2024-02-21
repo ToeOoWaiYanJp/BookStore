@@ -10,6 +10,7 @@ use App\Models\Admin\Book;
 use App\Models\Admin\Category;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Yajra\DataTables\Facades\DataTables;
 
 class BookController extends Controller
@@ -19,32 +20,32 @@ class BookController extends Controller
      */
     public function index(Request $request)
     {
-        if($request->ajax()) {
+        if ($request->ajax()) {
             $books = Book::query();
             return DataTables::of($books)
-            ->editColumn('image',function($e) {
-                return "<img src='".$e->getBookCover()."' width='100px' height='120px'>";
-            })
-            ->editColumn('price',function($e) {
-                return '$'.$e->price;
-            })
-            ->editColumn('published_at',function($e) {
-                if(empty($e->published_at)) {
-                    return "Not Published Yet";
-                } else {
-                    return $e->published_at->diffForHumans();
-                }
-            })
-            ->addColumn('update',function($a) {
-                return "<a href='".route('admin.book.edit',$a->id)."' class='text-primary'>Update</a>";
-            })
-            ->addColumn('delete',function($a) {
-                return "<form action=".route('admin.book.destroy',$a->id)." method='POST'>".csrf_field()."".method_field('DELETE')."
+                ->editColumn('image', function ($e) {
+                    return "<img src='" . $e->getBookCover() . "' width='100px' height='120px'>";
+                })
+                ->editColumn('price', function ($e) {
+                    return '$' . $e->price;
+                })
+                ->editColumn('published_at', function ($e) {
+                    if (empty($e->published_at)) {
+                        return "Not Published Yet";
+                    } else {
+                        return $e->published_at;
+                    }
+                })
+                ->addColumn('update', function ($a) {
+                    return "<a href='" . route('admin.book.edit', $a->id) . "' class='text-primary'>Update</a>";
+                })
+                ->addColumn('delete', function ($a) {
+                    return "<form action=" . route('admin.book.destroy', $a->id) . " method='POST'>" . csrf_field() . "" . method_field('DELETE') . "
                 <input type='submit' class='bg-transparent border-0 text-danger text-decoration-underline' value='Delete'>
                 </form>";
-            })
-            ->rawColumns(['image','update','delete'])
-            ->make(true);
+                })
+                ->rawColumns(['image', 'update', 'delete'])
+                ->make(true);
         }
         return view('Admin.Books.view');
     }
@@ -54,21 +55,27 @@ class BookController extends Controller
      */
     public function create()
     {
-        $authors = Author::all(['id','name']);
-        $categories = Category::all(['id','name']);
-        return view('Admin.Books.create',compact('authors','categories'));
+        $authors = Author::all(['id', 'name']);
+        $categories = Category::all(['id', 'name']);
+        return view('Admin.Books.create', compact('authors', 'categories'));
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(BookRequest $request):RedirectResponse
+    public function store(BookRequest $request): RedirectResponse
     {
         $validated = $request->validated();
-        $validated['pdf'] = Image::makeImage('book/pdf',$request->pdf);
-        $validated['image'] = Image::makeImage('book/cover',$request->image); 
+        $validated['pdf'] = Image::makeImage('book/pdf', $request->pdf);
+        $validated['image'] = Image::makeImage('book/cover', $request->image);
+        if (!empty($validated['promotion'])) {
+            $validated['promotion'] = true;
+        } else {
+            $validated['promotion'] = false;
+            $validated['discount'] = 0;
+        }
         Book::create($validated);
-        return redirect()->route('admin.book.index')->with('create','Book');
+        return redirect()->route('admin.book.index')->with('create', 'Book');
     }
 
     /**
@@ -84,16 +91,33 @@ class BookController extends Controller
      */
     public function edit(Book $book)
     {
-        $authors = Author::all(['id','name']);
-        $categories = Category::all(['id','name']);
-        return view('Admin.Books.edit',compact('authors','categories','book'));
+        $authors = Author::all(['id', 'name']);
+        $categories = Category::all(['id', 'name']);
+        return view('Admin.Books.edit', compact('authors', 'categories', 'book'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Book $book)
+    public function update(BookRequest $request, Book $book)
     {
+        $validated = $request->validated();
+        if ($request->hasFile('pdf')) {
+            $validated['pdf'] = Image::makeImage('book/pdf', $request->pdf);
+            Image::deleteImage($book->pdf);
+        }
+        if ($request->hasFile('image')) {
+            $validated['image'] = Image::makeImage('book/cover', $request->image);
+            Image::deleteImage($book->image);
+        }
+        if (!empty($validated['promotion'])) {
+            $validated['promotion'] = true;
+        } else {
+            $validated['promotion'] = false;
+            $validated['discount'] = 0;
+        }
+        $book->update($validated);
+        return redirect()->route('admin.book.index')->with('update', 'Book');
     }
 
     /**
@@ -104,6 +128,15 @@ class BookController extends Controller
         Image::deleteImage($book->image);
         Image::deleteImage($book->pdf);
         $book->delete();
-        return redirect()->route('admin.book.index')->with('delete','Book');
+        return redirect()->route('admin.book.index')->with('delete', 'Book');
+    }
+
+    public function viewPDF(Book $book)
+    {
+        if (Storage::disk('public')->exists($book->pdf)) {
+            return response()->file($book->getPDF());
+        } else {
+            abort(404, "PDF File is deleted or not found. Please upload a new PDF file.");
+        }
     }
 }

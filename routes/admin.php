@@ -25,6 +25,8 @@ Route::name('admin.')->prefix('admin')->group(function() {
         })->name('index');
 
         Route::resource('/book', BookController::class);
+
+        Route::get('/book/{book}/id',[BookController::class, 'viewPDF'])->name('book.pdf');
     });
 
 });

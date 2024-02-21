@@ -7,9 +7,10 @@
         </div>
         <div class=" bg-light rounded p-3 shadow">
             <h5 class="fw-bold text-center">Edit Book</h5>
-            <form action="{{ route('admin.book.store') }}" method="POST" class="d-flex flex-column gap-3 p-2 rounded"
+            <form action="{{ route('admin.book.update',$book->id) }}" method="POST" class="d-flex flex-column gap-3 p-2 rounded"
                 enctype="multipart/form-data">
                 @csrf
+                @method('PATCH')
                 <div class="row">
                     <div class="form-group col-md-6">
                         <label class="form-label" for="name">Book's Name</label>
@@ -115,6 +116,7 @@
                         @error('pdf')
                             <p class="text-danger mb-0">{{ $message }}</p>
                         @enderror
+                        <a class="text-primary" href={{ route('admin.book.pdf',$book->id) }} target="_blank">View Book PDF</a>
                     </div>
                     <div class="form-group col-md-6">
                         <label class="form-label" for="image">Upload Book's Cover Image</label>

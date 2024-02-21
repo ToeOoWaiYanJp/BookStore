@@ -30,4 +30,8 @@ class Book extends Model
     public function getBookCover() {
         return asset('storage/'.$this->image);
     }
+
+    public function getPDF() {
+        return public_path('storage/'.$this->pdf);
+    }
 }

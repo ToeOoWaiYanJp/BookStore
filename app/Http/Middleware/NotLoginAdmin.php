@@ -18,7 +18,7 @@ class NotLoginAdmin
         if(!auth('admin')->check()) {
             return $next($request);
         } else {
-            return redirect()->back();
+            return redirect()->route('admin.index');
         }
     }
 }

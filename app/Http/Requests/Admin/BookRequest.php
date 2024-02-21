@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Admin;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\Rule;
 
 class BookRequest extends FormRequest
@@ -30,8 +31,28 @@ class BookRequest extends FormRequest
             'category_id' => 'required',
             'stock' => 'required|integer|min:0',
             'published_at' => 'nullable',
-            'pdf' => 'required|file|mimes:pdf',
-            'image' => 'required|image|mimes:png,jpg,jpeg',
+            'pdf' => [
+                Rule::requiredIf(function () {
+                    if (Route::is('admin.book.store')) {
+                        return true;
+                    }
+                    return false;
+                }),
+                'nullable',
+                'file',
+                'mimes:pdf'
+            ],
+            'image' =>  [
+                Rule::requiredIf(function () {
+                    if (Route::is('admin.book.store')) {
+                        return true;
+                    }
+                    return false;
+                }),
+                'nullable',
+                'image',
+                'mimes:png,jpg,jpeg'
+            ],
             'promotion' => 'nullable',
             'discount' => [
                 Rule::requiredIf(function () {
@@ -42,7 +63,8 @@ class BookRequest extends FormRequest
                 }),
                 'nullable',
                 'integer',
-                'digits_between:1,100',
+                'min:1',
+                'max:100'
             ],
             'pages' => 'required|integer|min:1',
             'language' => 'required',
