@@ -34,7 +34,7 @@
             </a>
         </div>
         <div>
-            <a href="index.php?allauthors"
+            <a href="{{ route('admin.author.index') }}"
                 class="text-center text-secondary text-decoration-none d-inline-block w-100 h-100 p-3">
                 All Authors
             </a>

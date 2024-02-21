@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\AuthorController;
 use App\Http\Controllers\Admin\BookController;
 use App\Http\Controllers\User\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -24,9 +25,15 @@ Route::name('admin.')->prefix('admin')->group(function() {
             return view('Admin.index');
         })->name('index');
 
-        Route::resource('/book', BookController::class);
+        //Book Controller
+
+        Route::resource('/book', BookController::class)->except('show');
 
         Route::get('/book/{book}/id',[BookController::class, 'viewPDF'])->name('book.pdf');
+
+        //Author Controller
+
+        Route::resource('/author',AuthorController::class)->except(['create']);
     });
 
 });
