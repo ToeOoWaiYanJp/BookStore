@@ -3,6 +3,8 @@
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\AuthorController;
 use App\Http\Controllers\Admin\BookController;
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\SubadminController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\User\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -41,6 +43,14 @@ Route::name('admin.')->prefix('admin')->group(function() {
         Route::get('/user',[UserController::class, 'index'])->name('user.index');
 
         Route::patch('/user/{user}/ban',[UserController::class, 'ban'])->name('user.ban');
+
+        //Subadmin Page
+
+        Route::resource('/subadmin',SubadminController::class)->parameters(['subadmin' => 'admin']);
+
+        //Category Page
+
+        Route::resource('/category',CategoryController::class);
     });
 
 });

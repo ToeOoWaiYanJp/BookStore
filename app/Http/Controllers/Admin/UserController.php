@@ -23,12 +23,18 @@ class UserController extends Controller
                 })
                 ->editColumn('last_active_at', function ($e) {
                     $lastActive = Carbon::parse($e->last_active_at);
-                    return $lastActive->diffForHumans();
+                    $currentDateTime = Carbon::now();
+                    $timeDifference = $lastActive->diffInMinutes($currentDateTime);
+                    if($timeDifference < 5) {
+                        return "Active now";
+                    } else {
+                        return $lastActive->diffForHumans();
+                    }
                 })
                 ->addColumn('action', function ($a) {
                     $value = $a->banned ? "Unban" : "Ban";
                     $button = $a->banned ? "btn-success" : "btn-danger";
-                    return "<form action='" . route('admin.user.ban', $a->id) . "' method='POST'>" . csrf_field() . method_field("PATCH") . "<input type='submit' class='btn ".$button."' value='" . $value . " Account'></form";
+                    return "<form action='" . route('admin.user.ban', $a->id) . "' method='POST'>" . csrf_field() . method_field("PATCH") . "<input type='submit' class='btn " . $button . "' value='" . $value . " Account'></form";
                 })
                 ->rawColumns(['image', 'action'])
                 ->make(true);

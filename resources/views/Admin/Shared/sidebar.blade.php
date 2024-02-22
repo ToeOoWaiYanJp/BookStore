@@ -10,7 +10,7 @@
             </a>
         </div>
         <div>
-            <a href="index.php?admin"
+            <a href="{{ route('admin.subadmin.index') }}"
                 class="text-center text-secondary text-decoration-none d-inline-block w-100 h-100 p-3">
                 Admin accounts
             </a>
@@ -25,6 +25,12 @@
             <a href="{{ route('admin.book.index') }}"
                 class="text-center text-secondary text-decoration-none d-inline-block w-100 h-100 p-3">
                 All Books
+            </a>
+        </div>
+        <div>
+            <a href="{{ route('admin.category.index') }}"
+                class="text-center text-secondary text-decoration-none d-inline-block w-100 h-100 p-3">
+              All Categories
             </a>
         </div>
         <div>

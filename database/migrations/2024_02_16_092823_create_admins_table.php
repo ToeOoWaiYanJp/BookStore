@@ -17,7 +17,8 @@ return new class extends Migration
             $table->string('image')->nullable();
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
-            $table->enum('role',['root','view','edit','access']);
+            $table->timestamp('last_active_at')->nullable();
+            $table->enum('role',['root','view','edit','full']);
             $table->string('password');
             $table->timestamps();
         });

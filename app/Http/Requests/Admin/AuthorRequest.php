@@ -27,7 +27,7 @@ class AuthorRequest extends FormRequest
             'name' => 'required',
             'description' => 'required',
             'image' => [
-                Rule::requiredIf(Route::is('admin.author.index'))
+                Rule::requiredIf(Route::is('admin.author.store'))
             ],
             'nullable',
             'image',

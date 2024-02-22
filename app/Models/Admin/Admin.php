@@ -17,7 +17,8 @@ class Admin extends  Authenticatable
         'image',
         'email',
         'role',
-        'password'
+        'password',
+        'last_active_at',
     ];
 
     protected $hidden = [

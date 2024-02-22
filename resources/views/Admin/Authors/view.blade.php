@@ -5,14 +5,16 @@
         <h5 class="text-center py-2 fw-bold mb-2 author-table-head">View, Edit, or Delete Authors</h5>
         <ul class="nav nav-tabs author-table-text fw-bold" id="myTab" role="tablist">
             <li class="nav-item" role="presentation">
-                <button class="nav-link text-dark opacity-75 active" id="home-tab" data-bs-toggle="tab"
-                    data-bs-target="#home-tab-pane" type="button" role="tab" aria-controls="home-tab-pane"
-                    aria-selected="true">View Authors</button>
+                <button
+                    class="nav-link text-dark opacity-75  {{ $errors->any() || Route::is('admin.author.edit') ? '' : 'active' }}"
+                    id="home-tab" data-bs-toggle="tab" data-bs-target="#home-tab-pane" type="button" role="tab"
+                    aria-controls="home-tab-pane" aria-selected="true">View Authors</button>
             </li>
             <li class="nav-item" role="presentation">
-                <button class="nav-link text-dark opacity-75" id="profile-tab" data-bs-toggle="tab"
-                    data-bs-target="#profile-tab-pane" type="button" role="tab" aria-controls="profile-tab-pane"
-                    aria-selected="false">
+                <button
+                    class="nav-link text-dark opacity-75 {{ Route::is('admin.author.edit') ? 'bg-primary' : '' }} {{ $errors->any() || Route::is('admin.author.edit') ? 'active' : '' }}"
+                    id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile-tab-pane" type="button" role="tab"
+                    aria-controls="profile-tab-pane" aria-selected="false">
                     @if (Route::is('admin.author.edit'))
                         {{ 'Edit' }}
                     @else
@@ -23,10 +25,10 @@
             </li>
         </ul>
         <div class="tab-content" id="myTabContent">
-            <div class="tab-pane fade show active overflow-x-scroll" id="home-tab-pane" role="tabpanel"
-                aria-labelledby="home-tab" tabindex="0">
+            <div class="tab-pane fade overflow-x-scroll {{ $errors->any() || Route::is('admin.author.edit') ? '' : 'active show' }}"
+                id="home-tab-pane" role="tabpanel" aria-labelledby="home-tab" tabindex="0">
                 <div>
-                    <table id="author" class="table shadow-sm text-center align-middle author-table-text">
+                    <table id="author" class="table shadow-sm text-center align-middle author-table-text w-100">
                         <thead>
                             <tr>
                                 <th>ID</th>
@@ -39,24 +41,13 @@
                             </tr>
                         </thead>
                         <tbody>
-                            {{-- <tr>
-                                <td>01</td>
-                                <td>Jordan Peterson</td>
-                                <td><img src="../img/bg_test.jpg" width="70px" height="50px"></td>
-                                <td>IT, Network</td>
-                                <td>Microsoft Windows Server, Linux for Beginners</td>
-                                <td>5</td>
-                                <td><a href="#" class="btn btn-warning author-table-text rounded-pill">Update</a></td>
-                                <td><a href="#"
-                                        class="btn btn-outline-danger author-table-text rounded-pill">Delete</a></td>
-                            </tr> --}}
                         </tbody>
                     </table>
                 </div>
             </div>
 
-            <div class="tab-pane fade author-table-text" id="profile-tab-pane" role="tabpanel" aria-labelledby="profile-tab"
-                tabindex="0">
+            <div class="tab-pane fade author-table-text  {{ $errors->any() || Route::is('admin.author.edit') ? 'active show' : '' }}"
+                id="profile-tab-pane" role="tabpanel" aria-labelledby="profile-tab" tabindex="0">
                 @if (Route::is('admin.author.edit'))
                     <form action="{{ route('admin.author.update', $author->id) }}" method="POST"
                         class="d-flex flex-column gap-3 p-3 px-md-5 py-md-4 rounded bg-white shadow-sm"
@@ -106,7 +97,8 @@
                                     class="text-decoration-none fw-bold">Add new category</a></small>
                         </div>
                         <div class="row d-flex align-items-center">
-                            <a class="col-md-5 btn btn-danger fw-bold author-table-text shadow-sm" href="{{ route('admin.author.index') }}">Cancel</a>
+                            <a class="col-md-5 btn btn-danger fw-bold author-table-text shadow-sm"
+                                href="{{ route('admin.author.index') }}">Cancel</a>
                             <input type="submit" value="Update Author"
                                 class="col-md-5 offset-md-2 btn btn-info fw-bold opacity-75 author-table-text shadow-sm">
                         </div>
@@ -203,5 +195,17 @@
                 ]
             })
         })
+
+        document.getElementById('home-tab').addEventListener('click',function() {
+            if(document.getElementById('profile-tab').classList.contains('bg-primary')) {
+                document.getElementById('profile-tab').classList.remove('bg-primary')
+            }
+        });
+
+        document.getElementById('profile-tab').addEventListener('click',function() {
+            if(!document.getElementById('profile-tab').classList.contains('bg-primary')) {
+                document.getElementById('profile-tab').classList.add('bg-primary')
+            }
+        });
     </script>
 @endsection
