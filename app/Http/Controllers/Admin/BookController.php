@@ -95,7 +95,7 @@ class BookController extends Controller
     public function edit(Book $book)
     {
         $authors = Author::all(['id', 'name']);
-        $categories = Category::all(['id', 'name']);
+        $categories = $book->author->categories;
         return view('Admin.Books.edit', compact('authors', 'categories', 'book'));
     }
 
@@ -116,10 +116,14 @@ class BookController extends Controller
         if (!empty($validated['promotion'])) {
             $validated['promotion'] = true;
         } else {
-            $validated['promotion'] = false;
+            $validated['promotion'] = false;    
             $validated['discount'] = 0;
         }
         $book->update($validated);
+        $book->categories()->detach();
+        foreach ($validated['categories'] as $id) {
+            $book->categories()->attach($id);
+        }
         return redirect()->route('admin.book.index')->with('update', 'Book');
     }
 

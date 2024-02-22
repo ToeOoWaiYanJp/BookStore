@@ -143,7 +143,7 @@
                             @error('categories')
                                 <p class="text-danger">{{ $message }}</p>
                             @enderror
-                            <small class="d-block mt-3">Can't find it? <a href="#"
+                            <small class="d-block mt-3">Can't find it? <a href="{{route('admin.category.create')}}"
                                     class="text-decoration-none fw-bold">Add new category</a></small>
                         </div>
                         <input type="submit" value="Add Author"

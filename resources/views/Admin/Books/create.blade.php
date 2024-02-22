@@ -75,7 +75,7 @@
                         @error('categories')
                             <p class="text-danger">{{ $message }}</p>
                         @enderror
-                        <small class="d-block mt-3">Can't find it? <a href="#"
+                        <small class="d-block mt-3">Can't find it? <a href="{{route('admin.category.create')}}"
                                 class="text-decoration-none fw-bold">Add new category</a></small>
                     </div>
                 </div>
@@ -172,7 +172,7 @@
             $("#author_id").on("change", function(e) {
                 $.ajax({
                     type: 'GET',
-                    url: 'getCategories',
+                    url: 'http://localhost:8000/admin/book/getCategories',
                     data: {
                         id: e.target.value
                     },
