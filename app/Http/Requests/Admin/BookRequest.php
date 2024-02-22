@@ -28,7 +28,7 @@ class BookRequest extends FormRequest
             'price' => 'required|numeric|min:0',
             'status' => 'required',
             'author_id' => 'required',
-            'category_id' => 'required',
+            'categories' => 'required',
             'stock' => 'required|integer|min:0',
             'published_at' => 'nullable',
             'pdf' => [

@@ -59,14 +59,24 @@
                         </select>
                     </div>
                     <div class="form-group col-md-6">
-                        <label class="form-label" for="category_id">Book Category:</label>
-                        <select name="category_id" id="category_id" class="form-select">
-                            @if (!empty($categories))
-                                @foreach ($categories as $category)
-                                    <option value="{{ $category->id }}">{{ $category->name }}</option>
+                        <h6 class="fw-bold text-secondary mb-2 author-table-text">Categories: </h6>
+                        <div id="author_categories">
+                            @if (!empty($first_author))
+                                @foreach ($first_author->categories as $category)
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" name="categories[]" type="checkbox"
+                                            id="inlineCheckbox{{ $category->id }}" value="{{ $category->id }}">
+                                        <label class="form-check-label"
+                                            for="inlineCheckbox{{ $category->id }}">{{ $category->name }}</label>
+                                    </div>
                                 @endforeach
                             @endif
-                        </select>
+                        </div>
+                        @error('categories')
+                            <p class="text-danger">{{ $message }}</p>
+                        @enderror
+                        <small class="d-block mt-3">Can't find it? <a href="#"
+                                class="text-decoration-none fw-bold">Add new category</a></small>
                     </div>
                 </div>
                 <div class="form-group">
@@ -156,6 +166,35 @@
                 container.classList.add('d-none');
                 discount.disabled = true;
             }
+        })
+
+        $(document).ready(function() {
+            $("#author_id").on("change", function(e) {
+                $.ajax({
+                    type: 'GET',
+                    url: 'getCategories',
+                    data: {
+                        id: e.target.value
+                    },
+                    success: function({categories}) {
+                        let innerHtml = "";
+                        for (const category of categories) {
+                            innerHtml += `
+                            <div class="form-check form-check-inline">
+                                        <input class="form-check-input" name="categories[]" type="checkbox"
+                                            id="inlineCheckbox${category['id']}" value="${category['id']}">
+                                        <label class="form-check-label"
+                                            for="inlineCheckbox${category['id']}">${category['name']}</label>
+                                    </div>
+                            `;
+                        }
+                        $("#author_categories").html(innerHtml);
+                    },
+                    error: function(error) {
+                        console.log(error)
+                    }
+                })
+            })
         })
     </script>
 @endsection

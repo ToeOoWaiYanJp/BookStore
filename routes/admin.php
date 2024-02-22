@@ -34,6 +34,8 @@ Route::name('admin.')->prefix('admin')->group(function() {
 
         Route::get('/book/{book}/id',[BookController::class, 'viewPDF'])->name('book.pdf');
 
+        Route::get('/book/getCategories',[BookController::class, 'getCategories']);
+
         //Author Page
 
         Route::resource('/author',AuthorController::class)->except(['create','show']);

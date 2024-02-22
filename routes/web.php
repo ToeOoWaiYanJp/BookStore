@@ -36,6 +36,8 @@ Route::name('user.')->middleware('updateOnlineStatus')->group(function() {
         return view('User.index');
     })->name('index');
 
+    
+
     Route::middleware('auth')->group(function() {
         Route::get('/logout',[AuthController::class, 'logout'])->name('logout');
 

@@ -22,10 +22,13 @@ class Book extends Model
         'description',
         'dimension',
         'author_id',
-        'category_id',
         'pdf',
         'image',
     ];
+
+    public function categories() {
+        return $this->belongsToMany(Category::class);
+    }
 
     public function getBookCover() {
         return asset('storage/'.$this->image);

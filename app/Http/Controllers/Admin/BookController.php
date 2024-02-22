@@ -56,8 +56,8 @@ class BookController extends Controller
     public function create()
     {
         $authors = Author::all(['id', 'name']);
-        $categories = Category::all(['id', 'name']);
-        return view('Admin.Books.create', compact('authors', 'categories'));
+        $first_author = $authors->first();
+        return view('Admin.Books.create', compact('authors', 'first_author'));
     }
 
     /**
@@ -74,7 +74,10 @@ class BookController extends Controller
             $validated['promotion'] = false;
             $validated['discount'] = 0;
         }
-        Book::create($validated);
+        $book = Book::create($validated);
+        foreach ($validated['categories'] as $id) {
+            $book->categories()->attach($id);
+        }
         return redirect()->route('admin.book.index')->with('create', 'Book');
     }
 
@@ -125,6 +128,7 @@ class BookController extends Controller
      */
     public function destroy(Book $book)
     {
+        $book->categories()->detach();
         Image::deleteImage($book->image);
         Image::deleteImage($book->pdf);
         $book->delete();
@@ -138,5 +142,11 @@ class BookController extends Controller
         } else {
             abort(404, "PDF File is deleted or not found. Please upload a new PDF file.");
         }
+    }
+
+    public function getCategories(Request $request) {
+        $author = Author::where('id',$request->id)->first();
+        $categories = $author->categories->all();
+        return response()->json(['categories' => $categories]);
     }
 }

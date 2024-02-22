@@ -24,7 +24,6 @@ return new class extends Migration
             $table->string('language');
             $table->text('description');
             $table->string('dimension')->nullable();
-            $table->foreignId('category_id')->constrained('categories');
             $table->foreignId('author_id')->constrained('authors');
             $table->string('pdf');
             $table->string('image')->nullable();
