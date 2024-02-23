@@ -1,0 +1,22 @@
+<div class="col-6 col-md-4 col-lg-2 px-1 px-md-2">
+    <div class="text-center border border-2 bg-white home-section-books h-100">
+        <div class="position-relative overflow-hidden">
+            <img src="{{$book->getBookCover()}}" class="img-fluid" alt="">
+            <div
+                class="d-flex home-section-books-btn-group gap-2 justify-content-around pt-2 border-top bg-white w-100 border-secondary-subtle position-absolute">
+                <button class="btn book-btn" data-bs-toggle="modal" data-bs-target="#successModal"><i
+                        class="fa-solid fa-cart-shopping fs-5"></i></button>
+                <a href="{{route('user.book.show',$book->id)}}" class="btn book-btn"><i class="fa-solid fa-eye fs-5"></i></a>
+                <a href="book_details.php" class="btn book-btn"><i class="fa-solid fa-bookmark fs-5"></i></a>
+            </div>
+        </div>
+        <div class="p-2 border-top">
+            <h6 class="fw-bold">{{ $book->name }}</h6>
+            @if ($book->promotion)
+                <small class="text-success fw-bold"><del class="text-black-50 me-2">${{$book->price}}</del>${{ $book->price - (($book->discount / 100) * $book->price)   }}</small>
+            @else
+                <small class="text-success fw-bold">{{ $book->price }}</small>
+            @endif
+        </div>
+    </div>
+</div>

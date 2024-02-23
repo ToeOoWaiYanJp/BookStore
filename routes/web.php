@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Admin\BookController;
 use App\Http\Controllers\User\AuthController;
+use App\Http\Controllers\User\BookController as UserBookController;
+use App\Http\Controllers\User\DashboardController;
 use App\Http\Controllers\User\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -32,11 +34,13 @@ Route::name('user.')->middleware('updateOnlineStatus')->group(function() {
 
     });
     
-    Route::get('/', function () {
-        return view('User.index');
-    })->name('index');
+    Route::get('/',[DashboardController::class, 'index'])->name('index');
 
-    
+    //Book 
+
+    Route::name('book.')->prefix('book')->group(function() {
+        Route::get('/{book}', [UserBookController::class, 'show'])->name('show');
+    });
 
     Route::middleware('auth')->group(function() {
         Route::get('/logout',[AuthController::class, 'logout'])->name('logout');
@@ -48,6 +52,5 @@ Route::name('user.')->middleware('updateOnlineStatus')->group(function() {
         Route::patch('/profile/image/{user}',[ProfileController::class, 'updateImage'])->name('profile.image');
 
         Route::patch('/profile/password/{user}',[ProfileController::class, 'updatePassword'])->name('profile.password');
-
     });
 });
