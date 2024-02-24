@@ -13,7 +13,7 @@
                 <small class="text-success fw-bold"><del
                         class="text-black-50 me-2">${{ $book->price }}</del>${{ $book->price - ($book->discount / 100) * $book->price }}</small>
             @else
-                <small class="text-success fw-bold">{{ $book->price }}</small>
+                <small class="text-success fw-bold">${{ $book->price }}</small>
             @endif
         </div>
     </div>

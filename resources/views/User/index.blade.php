@@ -181,7 +181,7 @@
         <div class="row row-gap-2 mx-0 mx-md-5">
             @if (!empty($bestSellers) && count($bestSellers) > 0)
                 @foreach ($bestSellers as $book)
-                    @include('User.Shared.books.book');
+                    @include('User.Shared.books.book')
                 @endforeach
             @else
                 <div class="d-flex justify-content-center my-5 fw-bold">There are currently no book.</div>
@@ -203,7 +203,7 @@
         <div class="row row-gap-3 mx-0 mx-md-5">
             @if (!empty($promotions) && count($promotions) > 0)
                 @foreach ($promotions as $book)
-                    @include('User.Shared.books.book');
+                    @include('User.Shared.books.book')
                 @endforeach
             @else
                 <div class="d-flex justify-content-center my-5 fw-bold">There are currently no book.</div>
@@ -266,7 +266,7 @@
         <div class="row row-gap-2 mx-0 mx-md-5">
             @if (!empty($upcomings) && count($upcomings) > 0)
                 @foreach ($upcomings as $book)
-                    @include('User.Shared.books.upcoming');
+                    @include('User.Shared.books.upcoming')
                 @endforeach
             @else
                 <div class="d-flex justify-content-center my-5 fw-bold">There are currently no book.</div>
@@ -288,7 +288,7 @@
         <div class="row row-gap-2 mx-0 mx-md-5">
             @if (!empty($news) && count($news) > 0)
                 @foreach ($news as $book)
-                    @include('User.Shared.books.book');
+                    @include('User.Shared.books.book')
                 @endforeach
             @else
                 <div class="d-flex justify-content-center my-5 fw-bold">There are currently no book.</div>

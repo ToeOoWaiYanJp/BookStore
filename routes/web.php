@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\BookController;
 use App\Http\Controllers\User\AuthController;
+use App\Http\Controllers\User\AuthorController;
 use App\Http\Controllers\User\BookController as UserBookController;
 use App\Http\Controllers\User\DashboardController;
 use App\Http\Controllers\User\ProfileController;
@@ -42,6 +43,14 @@ Route::name('user.')->middleware('updateOnlineStatus')->group(function () {
         Route::get('/', [UserBookController::class, 'index'])->name('index');
 
         Route::get('/{book}', [UserBookController::class, 'show'])->name('show');
+    });
+
+    //Authors 
+
+    Route::name('author.')->prefix('author')->group(function() {
+        Route::get('/',[AuthorController::class, 'index'])->name('index');
+
+        Route::get('/{author}',[AuthorController::class, 'show'])->name('show');
     });
 
     Route::middleware('auth')->group(function () {

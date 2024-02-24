@@ -17,7 +17,7 @@
                     <a class="nav-link" href="{{route('user.book.index')}}">Shop</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="./authors.php">Our Authors</a>
+                    <a class="nav-link" href="{{route('user.author.index')}}">Our Authors</a>
                 </li>
                 <li class="nav-item me-lg-3">
                     <a class="nav-link" href="./aboutus.php">About Us</a>
