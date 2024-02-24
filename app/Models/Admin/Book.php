@@ -2,13 +2,14 @@
 
 namespace App\Models\Admin;
 
+use App\Models\User\Review;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Book extends Model
 {
     use HasFactory;
-    
+
     protected $fillable = [
         'name',
         'price',
@@ -26,19 +27,59 @@ class Book extends Model
         'image',
     ];
 
-    public function author() {
+    public function author()
+    {
         return $this->belongsTo(Author::class);
     }
 
-    public function categories() {
+    public function categories()
+    {
         return $this->belongsToMany(Category::class);
     }
 
-    public function getBookCover() {
-        return asset('storage/'.$this->image);
+    public function reviews()
+    {
+        return $this->belongsToMany(Review::class);
     }
 
-    public function getPDF() {
-        return public_path('storage/'.$this->pdf);
+    public function getBookCover()
+    {
+        return asset('storage/' . $this->image);
+    }
+
+    public function getBookRating()
+    {
+        $total_reviews = count($this->reviews);
+        if ($total_reviews > 0) {
+            $total_stars = 0;
+            foreach ($this->reviews->pluck('rating') as $star) {
+                $total_stars += $star;
+            }
+            $book_rating = round($total_stars / $total_reviews);
+            $star = "";
+            for ($i = 0; $i < $book_rating; $i++) {
+                $star .= "<i class='fa-solid fa-star' style='color: #ffd500;'></i>";
+            }
+            for ($i = $book_rating; $i < 5; $i++) {
+                $star .= "<i class='fa-solid fa-star'></i>";
+            }
+            return $star;
+        } else {
+            $star = "";
+            for ($i = 0; $i < 5; $i++) {
+                $star .= "<i class='fa-solid fa-star'></i>";
+            }
+            return $star;
+        }
+    }
+
+    public function getPDF()
+    {
+        return public_path('storage/' . $this->pdf);
+    }
+
+    public function avaliable()
+    {
+        return $this->stock > 0 ? true : false;
     }
 }

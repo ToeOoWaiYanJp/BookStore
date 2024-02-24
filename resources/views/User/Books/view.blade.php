@@ -14,19 +14,15 @@
                         <h2 class="fw-bolder">{{ $book->name }}</h2>
                         <h5>By <a href="author_details.php" class="text-dark fw-bold">{{ $book->author->name }}</a></h5>
                         <div class="mt-2 mb-4 d-flex align-items-center gap-1">
-                            <i class="fa-solid fa-star fs-5" style="color: #ffd500;"></i>
-                            <i class="fa-solid fa-star fs-5" style="color: #ffd500;"></i>
-                            <i class="fa-solid fa-star fs-5" style="color: #ffd500;"></i>
-                            <i class="fa-solid fa-star fs-5" style="color: #ffd500;"></i>
-                            <i class="fa-solid fa-star fs-5"></i>
-                            <small class="ms-1 ps-2 border-start border-secondary-subtle text-muted"><strong>37</strong>
+                            {!! $book->getBookRating() !!}
+                            <small class="ms-1 ps-2 border-start border-secondary-subtle text-muted"><strong>{{count($book->reviews)}}</strong>
                                 Reviews</small>
                         </div>
                         <div class="d-flex fw-bold gap-3">
                             @foreach ($book->categories->pluck('name') as $name)
                                 <small class="rounded-pill bg-warning px-3 py-2 shadow-sm">{{ $name }}</small>
                             @endforeach
-                            @if ($book->stock > 0)
+                            @if ($book->avaliable())
                                 <small class="rounded-pill bg-info px-3 py-2 shadow-sm"><i
                                         class="fa-solid fa-check"></i>Available</small>
                             @else
@@ -46,13 +42,13 @@
                                     class="text-black-50 me-2">${{ $book->price }}</del>${{ $book->price - ($book->discount / 100) * $book->price }}
                             </p>
                         @else
-                            <p class="fs-4 fw-bold">{{ $book->price }}</p>
+                            <p class="fs-4 fw-bold">${{ $book->price }}</p>
                         @endif
                         <div class="d-flex gap-2 my-2">
                             <form action="">
                                 <input type="submit" class="btn btn-success" value="Add to Cart">
                             </form>
-                            <a href="../Pages/shop.php" class="btn btn-outline-dark">Back to Shopping</a>
+                            <a href="{{ route('user.book.index') }}" class="btn btn-outline-dark">Back to Shopping</a>
                         </div>
                     </div>
                 </div>
@@ -61,109 +57,26 @@
             <div class="row my-2">
                 <div class="col-md-8">
                     <div class="row mb-5 mb-md-0">
-                        <div class="col-md-6 mb-3">
-                            <div class="p-3 border border-dark-subtle rounded bg-light">
-                                <div class="d-flex align-items-center gap-3">
-                                    <img src="../img/bg_test.jpg" class="review-profile" alt="">
-                                    <div>
-                                        <span class="fw-bold">Aung Zay</span><br>
-                                        <small>1hr ago</small>
-                                        <div>
-                                            <i class="fa-solid fa-star" style="color: #ffd500;"></i>
-                                            <i class="fa-solid fa-star" style="color: #ffd500;"></i>
-                                            <i class="fa-solid fa-star" style="color: #ffd500;"></i>
-                                            <i class="fa-solid fa-star" style="color: #ffd500;"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                        </div>
-                                    </div>
+                        @if (count($book->reviews->take(4)) > 0)
+                            @foreach ($book->reviews->take(4) as $review)
+                                @include('User.Shared.reviews.review')
+                            @endforeach
+                            @if (count($book->reviews) > 4)
+                                <div class="text-end">
+                                    <a href="#" class="btn btn-outline-primary">Show all reviews</a>
                                 </div>
-                                <hr>
-                                <small>
-                                    Lorem ipsum dolor sit, amet consectetur adipisicing elit. Fugit qui explicabo nulla sit,
-                                    deleniti alias incidunt dolorum ipsum voluptatem deserunt quis vitae exercitationem non
-                                    saepe iusto excepturi similique! Id, voluptatibus.
-                                </small>
+                            @endif
+                        @else
+                            <div class="d-flex justify-content-center">
+                                <p class="mb-0">There are no reviews. Review now.</p>
                             </div>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <div class="p-3 border border-dark-subtle rounded bg-light">
-                                <div class="d-flex align-items-center gap-3">
-                                    <img src="../img/bg_test.jpg" class="review-profile" alt="">
-                                    <div>
-                                        <span class="fw-bold">Aung Zay</span><br>
-                                        <small>10min ago</small>
-                                        <div>
-                                            <i class="fa-solid fa-star" style="color: #ffd500;"></i>
-                                            <i class="fa-solid fa-star" style="color: #ffd500;"></i>
-                                            <i class="fa-solid fa-star" style="color: #ffd500;"></i>
-                                            <i class="fa-solid fa-star" style="color: #ffd500;"></i>
-                                            <i class="fa-solid fa-star" style="color: #ffd500;"></i>
-                                        </div>
-                                    </div>
-                                </div>
-                                <hr>
-                                <small>
-                                    Lorem ipsum dolor sit, amet consectetur adipisicing elit. Fugit qui explicabo nulla sit,
-                                    deleniti alias incidunt dolorum ipsum voluptatem deserunt quis vitae exercitationem non
-                                    saepe iusto excepturi similique! Id, voluptatibus.
-                                </small>
-                            </div>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <div class="p-3 border border-dark-subtle rounded bg-light">
-                                <div class="d-flex align-items-center gap-3">
-                                    <img src="../img/bg_test.jpg" class="review-profile" alt="">
-                                    <div>
-                                        <span class="fw-bold">Aung Zay</span><br>
-                                        <small>1/24/2024</small>
-                                        <div>
-                                            <i class="fa-solid fa-star" style="color: #ffd500;"></i>
-                                            <i class="fa-solid fa-star" style="color: #ffd500;"></i>
-                                            <i class="fa-solid fa-star" style="color: #ffd500;"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                        </div>
-                                    </div>
-                                </div>
-                                <hr>
-                                <small>
-                                    Lorem ipsum dolor sit, amet consectetur adipisicing elit. Fugit qui explicabo nulla sit,
-                                    deleniti alias incidunt dolorum ipsum voluptatem deserunt quis vitae exercitationem non
-                                    saepe iusto excepturi similique! Id, voluptatibus.
-                                </small>
-                            </div>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <div class="p-3 border border-dark-subtle rounded bg-light">
-                                <div class="d-flex align-items-center gap-3">
-                                    <img src="../img/bg_test.jpg" class="review-profile" alt="">
-                                    <div>
-                                        <span class="fw-bold">Aung Zay</span><br>
-                                        <small>1/24/2024</small>
-                                        <div>
-                                            <i class="fa-solid fa-star" style="color: #ffd500;"></i>
-                                            <i class="fa-solid fa-star" style="color: #ffd500;"></i>
-                                            <i class="fa-solid fa-star" style="color: #ffd500;"></i>
-                                            <i class="fa-solid fa-star" style="color: #ffd500;"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                        </div>
-                                    </div>
-                                </div>
-                                <hr>
-                                <small>
-                                    Lorem ipsum dolor sit, amet consectetur adipisicing elit. Fugit qui explicabo nulla sit,
-                                    deleniti alias incidunt dolorum ipsum voluptatem deserunt quis vitae exercitationem non
-                                    saepe iusto excepturi similique! Id, voluptatibus.
-                                </small>
-                            </div>
-                        </div>
-                        <div class="text-end">
-                            <a href="#" class="btn btn-outline-primary">Show all reviews</a>
-                        </div>
+                        @endif
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <form action="" class="d-flex flex-column gap-3 border p-3 rounded shadow bg-light">
+                    <form action="{{ route('user.review.store') }}" method="POST"
+                        class="d-flex flex-column gap-3 border p-3 rounded shadow bg-light">
+                        @csrf
                         <p class="fw-bold text-muted">Share your opinion:</p>
                         <div class="d-flex gap-2" style="cursor: default;">
                             <div class="position-relative px-1">
@@ -196,9 +109,16 @@
                                 <label for="star5" class="position-absolute top-0 start-0"><i
                                         class="fa-solid fa-star fs-5" id="star5_icon"></i></label>
                             </div>
+                            @error('rating')
+                                <p class="text-danger mb-0">{{ $message }}</p>
+                            @enderror
                         </div>
-                        <textarea class="form-control bg-secondary-subtle" name="" id="" cols="30" rows="5"
+                        <textarea class="form-control bg-secondary-subtle" name="description" id="" cols="30" rows="5"
                             placeholder="Your review.."></textarea>
+                        <input type="hidden" value="{{ $book->id }}" name="book_id">
+                        @error('description')
+                            <p class="text-danger mb-0">{{ $message }}</p>
+                        @enderror
                         <input type="submit" class="btn btn-primary mt-4" value="Post Review">
                     </form>
                 </div>
@@ -215,9 +135,9 @@
             </div>
             <div class="row row-gap-2 mx-0 mx-md-5">
                 @foreach ($book->author->books->where('id', '!=', $book->id)->sortByDesc('created_at')->take(6) as $book)
-                    @if(!empty($book->published_at))
+                    @if (!empty($book->published_at))
                         @include('User.Shared.books.book')
-                    @else 
+                    @else
                         @include('User.Shared.books.upcoming')
                     @endif
                 @endforeach

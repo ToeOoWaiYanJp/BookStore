@@ -14,7 +14,7 @@
                     <a class="nav-link" aria-current="page" href="{{ route('user.index') }}">Home</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="shop.php">Shop</a>
+                    <a class="nav-link" href="{{route('user.book.index')}}">Shop</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="./authors.php">Our Authors</a>

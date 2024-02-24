@@ -13,7 +13,8 @@ class BookController extends Controller
      */
     public function index()
     {
-        //
+        $books = Book::whereNotNull('published_at')->paginate(9);
+        return view('User.Books.index',compact('books'));
     }
 
     /**
