@@ -7,6 +7,7 @@ use App\Http\Controllers\User\BookController as UserBookController;
 use App\Http\Controllers\User\DashboardController;
 use App\Http\Controllers\User\ProfileController;
 use App\Http\Controllers\User\ReviewController;
+use App\Http\Controllers\User\WishListController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -20,7 +21,7 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::name('user.')->middleware('updateOnlineStatus')->group(function () {
+Route::name('user.')->middleware(['updateOnlineStatus','verifyEmail'])->group(function () {
 
     //Login
 
@@ -53,7 +54,15 @@ Route::name('user.')->middleware('updateOnlineStatus')->group(function () {
         Route::get('/{author}',[AuthorController::class, 'show'])->name('show');
     });
 
-    Route::middleware('auth')->group(function () {
+    //About Us
+
+    Route::name('aboutus.')->prefix('about-us')->group(function() {
+        Route::get('/',function() {
+            return view('User.About.index');
+        })->name('index');
+    });
+
+    Route::middleware(['auth'])->group(function () {
         Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 
         //Profile
@@ -69,6 +78,16 @@ Route::name('user.')->middleware('updateOnlineStatus')->group(function () {
 
         Route::name('review.')->prefix('review')->group(function () {
             Route::post('/store', [ReviewController::class, 'store'])->name('store');
+        });
+
+        //WishList
+
+        Route::name('wishlist.')->prefix('wishlist')->group(function() {
+            Route::get('/',[WishListController::class, 'index'])->name('index');
+
+            Route::get('/toggle/{book}',[WishListController::class,'toggleWishList'])->name('add');
+
+            Route::get('/remove/{book}',[WishListController::class, 'remove'])->name('remove');
         });
     });
 });

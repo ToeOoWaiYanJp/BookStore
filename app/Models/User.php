@@ -3,6 +3,8 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+
+use App\Models\Admin\Book;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -51,5 +53,9 @@ class User extends Authenticatable
 
     public function getImage() {
         return asset('storage/'.$this->image) ;
+    }
+
+    public function wishlists() {
+        return $this->belongsToMany(Book::class);
     }
 }

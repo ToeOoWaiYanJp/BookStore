@@ -5,8 +5,10 @@
 
         <div class="text-center py-4 bg-dark text-light">
             <h4>Our Authors</h4>
-            <form action="" class="d-flex m-3 rounded px-0 px-md-5 mx-5 gap-2">
-                <input type="search" name="" id="" class="form-control" placeholder="Search authors..">
+            <form action="{{ route('user.author.index') }}" method="GET" class="d-flex m-3 rounded px-0 px-md-5 mx-5 gap-2">
+                @csrf
+                <input type="search" name="author" id="" class="form-control" placeholder="Search authors.."
+                    value="{{ !empty(request()->has('author')) ? request()->get('author') : '' }}">
                 <button type="submit" class="btn btn-outline-secondary text-light">Search</button>
             </form>
         </div>
@@ -20,7 +22,7 @@
                     <div class="d-flex justify-content-center">
                         {{ $authors->links() }}
                     </div>
-                @else 
+                @else
                     <div class="d-flex justify-content-center">
                         <p class="mb-0">There is no Author yet.</p>
                     </div>

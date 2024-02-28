@@ -20,7 +20,7 @@
                     <a class="nav-link" href="{{route('user.author.index')}}">Our Authors</a>
                 </li>
                 <li class="nav-item me-lg-3">
-                    <a class="nav-link" href="./aboutus.php">About Us</a>
+                    <a class="nav-link" href="{{route('user.aboutus.index')}}">About Us</a>
                 </li>
             </ul>
             <ul class="navbar-nav mx-md-5 my-2 my-lg-0 gap-md-3 text-center">
@@ -33,7 +33,7 @@
                     </form>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="wishlist.php" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                    <a class="nav-link" href="{{route('user.wishlist.index')}}" data-bs-toggle="tooltip" data-bs-placement="bottom"
                         data-bs-title="My Wishlist"><i class="fa-regular fa-bookmark fs-4"></i></a>
                 </li>
                 <li class="nav-item">

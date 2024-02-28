@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http;
+use App\Models\User;
 
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
 
@@ -67,5 +68,6 @@ class Kernel extends HttpKernel
         'admin' => \App\Http\Middleware\Admin::class,
         'guestAdmin' => \App\Http\Middleware\NotLoginAdmin::class,
         'updateOnlineStatus' => \App\Http\Middleware\updateOnlineStatus::class,
+        'verifyEmail' =>  \App\Http\Middleware\VerifyEmail::class,
     ];
 }

@@ -11,9 +11,13 @@ class AuthorController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $authors = Author::orderBy('created_at','desc')->paginate(12);
+        if($request->has('author')) {
+            $authors = Author::where('name','like',"%".$request->author."%")->latest()->paginate(12);
+        } else {
+            $authors = Author::latest()->paginate(12);
+        }
         return view('User.Authors.index',compact('authors'));
     }
 

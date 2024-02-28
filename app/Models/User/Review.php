@@ -34,4 +34,5 @@ class Review extends Model
         }
         return $star;
     }
+
 }

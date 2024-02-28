@@ -1,5 +1,5 @@
 <div class="card shadow-sm product-card">
-    <div class="row">
+    <div class="row h-100">
         <div class="col-5 p-0">
             <img src="{{ $book->getBookCover() }}" alt="" class="product-img">
         </div>
@@ -28,7 +28,7 @@
                 <div class="d-flex gap-2 justify-content-around pt-2 mt-2 border-top border-secondary-subtle">
                     <button class="btn border-0 p-1" {{$book->avaliable() ? '' : 'disabled' }}><i class="fa-solid fa-cart-shopping fs-5"></i></button>
                     <a href="{{route('user.book.show',$book->id)}}" class="btn book-btn"><i class="fa-solid fa-eye fs-5"></i></a>
-                    <a href="wishlist.php" class="btn book-btn"><i class="fa-solid fa-bookmark fs-5"></i></a>
+                    <button book_id="{{{$book->id}}}" id="addCart" class="btn book-btn"><i class="fa-solid fa-bookmark fs-5"></i></button>
                 </div>
             </div>
         </div>
