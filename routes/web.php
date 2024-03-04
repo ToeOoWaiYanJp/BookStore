@@ -44,6 +44,8 @@ Route::name('user.')->middleware(['updateOnlineStatus','verifyEmail'])->group(fu
         Route::get('/', [UserBookController::class, 'index'])->name('index');
 
         Route::get('/{book}', [UserBookController::class, 'show'])->name('show');
+
+        Route::get('/{book}/pdf',[UserBookController::class, 'samplePDF'])->name('show.pdf');
     });
 
     //Authors 

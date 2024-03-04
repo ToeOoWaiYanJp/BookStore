@@ -6,9 +6,9 @@
         <div class="container-fluid my-5">
             <div class="row gap-4 gap-md-0 mb-5 justify-content-center">
                 <div class="col-md-5 col-xl-3 text-center">
-                    <img src="../img/book1.jpg" class="details-img" alt="">
+                    <img src="{{$book->getBookCover()}}" class="details-img" alt="">
                     <div class="mt-4">
-                        <a href="#" class="btn btn-outline-primary fw-bold rounded-pill">View PDF</a>
+                        <a href="{{route('user.book.show.pdf',$book->id)}}" target="_blank" class="btn btn-outline-primary fw-bold rounded-pill">View PDF</a>
                     </div>
                 </div>
 
@@ -19,7 +19,7 @@
                                 class="text-dark fw-bold">{{ $book->author->name }}</a></h5>
                         <div class="mt-2 mb-4 d-flex align-items-center gap-1">
                             {!! $book->getBookRating() !!}
-                            <small class="ms-1 ps-2 border-start border-secondary-subtle text-muted"><strong>37</strong>
+                            <small class="ms-1 ps-2 border-start border-secondary-subtle text-muted"><strong>{{$book->reviews->count()}}</strong>
                                 Reviews</small>
                         </div>
                         <div class="d-flex flex-column flex-sm-row gap-0 gap-sm-3">
@@ -56,7 +56,7 @@
                                 @endif
                             </form>
                             <button book_id="{{{$book->id}}}" id="addCart" type="submit" class="btn btn-warning shadow-sm opacity-75">Add To Wishlist</button>
-                            <a href="../Pages/shop.php" class="btn btn-outline-dark">Back to Shopping</a>
+                            <a href="{{route('user.book.index')}}" class="btn btn-outline-dark">Back to Shopping</a>
                         </div>
                     </div>
                 </div>
@@ -80,7 +80,7 @@
                         </div>
                         <div class="d-flex gap-2">
                             <span class="text-secondary w-50 text-end">Dimensions:</span>
-                            <span class="w-50 text-start">{{$book->dimensions}}</span>
+                            <span class="w-50 text-start">{{$book->dimension}}</span>
                         </div>
                         <div class="d-flex gap-2">
                             <span class="text-secondary w-50 text-end">Published Date:</span>

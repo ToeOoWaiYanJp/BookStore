@@ -51,7 +51,7 @@ class BookRequest extends FormRequest
                 }),
                 'nullable',
                 'image',
-                'mimes:png,jpg,jpeg'
+                'mimes:png,jpg,jpeg,webp'
             ],
             'promotion' => 'nullable',
             'discount' => [

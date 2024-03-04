@@ -49,16 +49,18 @@ class Reviews extends Component
 
     public function createReview()
     {
-        if(Auth::check()) {
-            $this->validate(['rating' => 'required','description' => 'required']);
+        if (Auth::check()) {
+            $this->validate(['rating' => 'required', 'description' => 'required']);
             $review = Review::create([
                 'user_id' => auth()->id(),
                 'rating' => $this->rating,
                 'description' => $this->description
             ]);
             $this->book->reviews()->attach($review->id);
-            $this->reset('rating','description');
-        }else {
+            $this->reset('rating', 'description');
+            $this->book->rating = $this->totalStars();
+            $this->book->save();
+        } else {
             return redirect()->route('user.login');
         }
 
@@ -95,5 +97,23 @@ class Reviews extends Component
     {
         $this->book->reviews()->detach($review->id);
         $review->delete();
+        $this->book->rating = $this->totalStars();
+        $this->book->save();
+    }
+
+
+    public function totalStars()
+    {
+        $total_reviews = count($this->book->reviews);
+        if ($total_reviews > 0) {
+            $total_stars = 0;
+            foreach ($this->book->reviews->pluck('rating') as $star) {
+                $total_stars += $star;
+            }
+            $book_rating = round($total_stars / $total_reviews);
+            return (int)$book_rating;
+        } else {
+            return 0;
+        }
     }
 }

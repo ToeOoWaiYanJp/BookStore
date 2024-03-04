@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->decimal('price');
+            $table->integer('rating')->default(0);
             $table->enum('status',['none','best','upcoming','new']);
             $table->boolean('promotion')->default(false);
             $table->integer('discount')->nullable();

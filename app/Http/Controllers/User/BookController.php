@@ -5,6 +5,7 @@ namespace App\Http\Controllers\User;
 use App\Http\Controllers\Controller;
 use App\Models\Admin\Book;
 use Illuminate\Http\Request;
+use Mpdf\Mpdf;
 
 class BookController extends Controller
 {
@@ -13,8 +14,7 @@ class BookController extends Controller
      */
     public function index()
     {
-        $books = Book::whereNotNull('published_at')->paginate(9);
-        return view('User.Books.index',compact('books'));
+        return view('User.Books.index');
     }
 
     /**
@@ -31,14 +31,14 @@ class BookController extends Controller
     public function store(Request $request)
     {
         //
-    }   
+    }
 
     /**
      * Display the specified resource.
      */
     public function show(Book $book)
     {
-        return view('User.Books.view',compact('book'));
+        return view('User.Books.view', compact('book'));
     }
 
     /**
@@ -63,5 +63,20 @@ class BookController extends Controller
     public function destroy(Book $book)
     {
         //
+    }
+
+    public function samplePDF(Book $book)
+    {
+        $pages = $book->pages * 0.1;
+        $mpdf = new Mpdf();
+        $mpdf->SetSourceFile(public_path('storage/'.$book->pdf));
+        for ($pageNum = 1; $pageNum <= $pages; $pageNum++) {
+            $template = $mpdf->ImportPage($pageNum);
+            $mpdf->UseTemplate($template);
+            if ($pageNum != 1 && $pageNum != $pages) {
+                $mpdf->AddPage();
+            }
+        }
+        $mpdf->Output();
     }
 }
