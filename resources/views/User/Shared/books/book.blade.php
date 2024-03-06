@@ -4,10 +4,10 @@
             <img src="{{$book->getBookCover()}}" class="img-fluid" alt="">
             <div
                 class="d-flex home-section-books-btn-group gap-2 justify-content-around pt-2 border-top bg-white w-100 border-secondary-subtle position-absolute">
-                <button class="btn book-btn border-0" data-bs-toggle="modal" data-bs-target="#successModal" {{$book->avaliable() ? '' : 'disabled' }}><i
+                <button id="setBookID" book_id="{{$book->id}}" class="btn book-btn border-0" data-bs-toggle="modal" data-bs-target="#chooseModal" {{$book->avaliable() ? '' : 'disabled' }}><i
                         class="fa-solid fa-cart-shopping fs-5"></i></button>
                 <a href="{{route('user.book.show',$book->id)}}" class="btn book-btn"><i class="fa-solid fa-eye fs-5"></i></a>
-                <button book_id="{{{$book->id}}}" id="addCart" class="btn book-btn"><i class="fa-solid fa-bookmark fs-5"></i></button>
+                <button book_id="{{{$book->id}}}" id="addWishList" class="btn book-btn"><i class="fa-solid fa-bookmark fs-5"></i></button>
             </div>
         </div>
         <div class="p-2 border-top">

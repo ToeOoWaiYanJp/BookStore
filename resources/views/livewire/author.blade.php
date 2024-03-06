@@ -1,0 +1,27 @@
+<div>    
+    <div class="text-center py-4 bg-dark text-light">
+        <h4>Our Authors</h4>
+        <div class="d-flex m-3 rounded px-0 px-md-5 mx-5 gap-2">
+            <input wire:model.live="author" type="search" class="form-control" value="{{$author}}" placeholder="Search authors..">
+            <button type="submit" class="btn btn-outline-secondary text-light">Search</button>
+        </div>
+    </div>
+    <div class="min-vh-100 container-fluid pb-2">
+        <!-- best selling authors section start -->
+        <div class="row row-gap-3 px-2 my-3 mx-sm-3">
+            @if (isset($authors))
+                @foreach ($authors as $author)
+                    @include('User.Shared.authors.author')
+                @endforeach
+                <div class="d-flex justify-content-center">
+                    {{ $authors->links() }}
+                </div>
+            @else
+                <div class="d-flex justify-content-center">
+                    <p class="mb-0">There is no Author yet.</p>
+                </div>
+            @endif
+        </div>
+        <!-- best selling authors section end -->
+    </div>
+</div>

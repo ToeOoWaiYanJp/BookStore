@@ -23,16 +23,22 @@
                                 Reviews</small>
                         </div>
                         <div class="d-flex flex-column flex-sm-row gap-0 gap-sm-3">
-                            <a href="#"
-                                class="text-decoration-none text-dark align-self-start mb-4 p-4 border border-secondary border-2 rounded bg-primary bg-opacity-25">
+                            <input id="format" name="format" value="1e+1h" type="hidden">
+                            <div id="selectFormat1"
+                                class="text-decoration-none text-dark align-self-start mb-4 p-4 border border-2 rounded border-secondary bg-primary bg-opacity-25" style="cursor: pointer;">
+                                Format : <strong>EBook+Hard Copy</strong>
+                                <div class="mt-2">Price: <span class="fw-bold">${{$book->getBookPrice()}}</span></div>
+                            </div>
+                            <div id="selectFormat2"
+                                class="text-decoration-none text-dark align-self-start mb-4 p-4 border border-2 rounded border-dark-subtle bg-dark-subtle opacity-75" style="cursor: pointer;">
                                 Format : <strong>EBook</strong>
-                                <div class="mt-2">Price: <span class="fw-bold">$300</span></div>
-                            </a>
-                            <a href="#"
-                                class="text-decoration-none text-dark opacity-75 align-self-start mb-4 p-4 border border-dark-subtle border-2 rounded bg-dark-subtle">
+                                <div class="mt-2">Price: <span class="fw-bold">${{$book->getBookPrice() - ($book->getBookPrice() * 0.1)}}</span></div>
+                            </div>
+                            <div id="selectFormat3"
+                                class="text-decoration-none text-dark align-self-start mb-4 p-4 border border-2 rounded border-dark-subtle bg-dark-subtle opacity-75" style="cursor: pointer;">
                                 Format : <strong>Hard Copy</strong>
-                                <div class="mt-2">Price: <span class="fw-bold">$255</span></div>
-                            </a>
+                                <div class="mt-2">Price: <span class="fw-bold">${{$book->getBookPrice() - ($book->getBookPrice() * 0.1)}}</span></div>
+                            </div>
                         </div>
                         <div class="d-flex fw-bold gap-3">
                             @foreach ($book->categories->pluck('name') as $name)
@@ -50,12 +56,10 @@
                         </div>
 
                         <div class="d-flex gap-2">
-                            <form action="">
-                                @if ($book->avaliable())
-                                    <input type="submit" class="btn btn-success" value="Add to Cart">
-                                @endif
-                            </form>
-                            <button book_id="{{{$book->id}}}" id="addCart" type="submit" class="btn btn-warning shadow-sm opacity-75">Add To Wishlist</button>
+                            @if ($book->avaliable())
+                                <input book_id="{{$book->id}}" id="addCart1" type="submit" class="btn btn-success" value="Add to Cart">
+                            @endif
+                            <button book_id="{{{$book->id}}}" id="addWishList" type="submit" class="btn btn-warning shadow-sm opacity-75">Add To Wishlist</button>
                             <a href="{{route('user.book.index')}}" class="btn btn-outline-dark">Back to Shopping</a>
                         </div>
                     </div>

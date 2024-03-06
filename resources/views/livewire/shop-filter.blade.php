@@ -253,17 +253,20 @@
                         <button wire:click="removeRatingFilter()" class="btn p-0 ms-1 text-danger fw-bold">x</button>
                     </div>
                 @endif
-                @if(!empty($categoryFilter) || !empty($authorFilter) || !empty($ratingFilter))
-                    <div class="btn text-white btn-danger rounded-pill d-flex align-items-center" wire:click="clearAllFilter()">
+                @if (!empty($categoryFilter) || !empty($authorFilter) || !empty($ratingFilter))
+                    <div class="btn text-white btn-danger rounded-pill d-flex align-items-center"
+                        wire:click="clearAllFilter()">
                         Clear All
                     </div>
                 @endif
             </div>
             <div class="d-flex justify-content-center justify-content-md-start mb-4 border gap-3 flex-wrap">
-                @if (!empty($books))
+                @if (!empty($books) && $books->count() > 0)
                     @foreach ($books as $book)
                         @include('User.Shared.books.shop-book')
                     @endforeach
+                @else
+                    <div class="d-flex mt-5 justify-content-center align-items-center w-100">Book not found</div>
                 @endif
             </div>
             <div class="d-flex justify-content-center mb-3">

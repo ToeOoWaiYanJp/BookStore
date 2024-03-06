@@ -4,7 +4,9 @@ use App\Http\Controllers\Admin\BookController;
 use App\Http\Controllers\User\AuthController;
 use App\Http\Controllers\User\AuthorController;
 use App\Http\Controllers\User\BookController as UserBookController;
+use App\Http\Controllers\User\CartController;
 use App\Http\Controllers\User\DashboardController;
+use App\Http\Controllers\User\GiftCardController;
 use App\Http\Controllers\User\ProfileController;
 use App\Http\Controllers\User\ReviewController;
 use App\Http\Controllers\User\WishListController;
@@ -23,10 +25,9 @@ use Illuminate\Support\Facades\Route;
 
 Route::name('user.')->middleware(['updateOnlineStatus','verifyEmail'])->group(function () {
 
-    //Login
+    //Login And Register (Only for unauthorized users)
 
     Route::middleware('guest')->group(function () {
-
         Route::get('/login', [AuthController::class, 'login'])->name('login');
 
         Route::post('/login', [AuthController::class, 'authenticate'])->name('authenticate');
@@ -37,6 +38,20 @@ Route::name('user.')->middleware(['updateOnlineStatus','verifyEmail'])->group(fu
     });
 
     Route::get('/', [DashboardController::class, 'index'])->name('index');
+
+    //Cart
+
+    Route::name('cart.')->prefix('cart')->group(function() {
+        Route::get('book/{book}',[CartController::class, 'addBookToCart'])->name('store');  
+
+        Route::get('/',[CartController::class, 'index'])->name('index');
+
+        Route::post('/update-quantity',[CartController::class, 'update'])->name('update');
+
+        Route::get('/destroy',[CartController::class, 'destroy'])->name('destroy');
+
+        Route::get('/item/destroy',[CartController::class, 'destroy_item'])->name('item.destroy');
+    });
 
     //Book 
 
@@ -63,6 +78,16 @@ Route::name('user.')->middleware(['updateOnlineStatus','verifyEmail'])->group(fu
             return view('User.About.index');
         })->name('index');
     });
+
+    //GiftCard
+
+    Route::name('giftcard.')->prefix('gift-card')->group(function() {
+        Route::get('/',[GiftCardController::class, 'index'])->name('index');
+
+        Route::post('/gift-card',[GiftCardController::class, 'addGiftCardToCart'])->name('store');
+    });
+
+    //Only for login users
 
     Route::middleware(['auth'])->group(function () {
         Route::get('/logout', [AuthController::class, 'logout'])->name('logout');

@@ -4,7 +4,7 @@
             <img src="{{$book->getBookCover()}}" class="img-fluid" alt="">
             <div
                 class="d-flex home-section-books-btn-group gap-2 justify-content-around pt-2 border-top bg-white w-100 border-secondary-subtle position-absolute">
-                <button book_id="{{{$book->id}}}" id="addCart" class="btn book-btn"><i class="fa-solid fa-bookmark fs-5"></i></button>
+                <button book_id="{{{$book->id}}}" id="addWishList" class="btn book-btn"><i class="fa-solid fa-bookmark fs-5"></i></button>
             </div>
         </div>
         <div class="p-2 border-top">

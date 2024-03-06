@@ -73,6 +73,15 @@ class Book extends Model
         }
     }
 
+    public function getBookPrice()
+    {
+        if(isset($this->promotion)) {
+            return $this->price - ($this->price * ($this->discount / 100));
+        } else {
+            return $this->price;
+        }
+    }
+
     public function getPDF()
     {
         return public_path('storage/' . $this->pdf);
