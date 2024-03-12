@@ -23,7 +23,7 @@
                                 Reviews</small>
                         </div>
                         <div class="d-flex flex-column flex-sm-row gap-0 gap-sm-3">
-                            <input id="format" name="format" value="1e+1h" type="hidden">
+                            <input id="format" name="format" value="1e_1h" type="hidden">
                             <div id="selectFormat1"
                                 class="text-decoration-none text-dark align-self-start mb-4 p-4 border border-2 rounded border-secondary bg-primary bg-opacity-25" style="cursor: pointer;">
                                 Format : <strong>EBook+Hard Copy</strong>

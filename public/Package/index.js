@@ -85,7 +85,7 @@ $(document).ready(function () {
   }
 
   $("#selectFormat1").on("click", function () {
-    $('#format').val('1e+1h');
+    $('#format').val('1e_1h');
     Selected("#selectFormat1")
     removeSelected("#selectFormat2");
     removeSelected("#selectFormat3");

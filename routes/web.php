@@ -51,6 +51,14 @@ Route::name('user.')->middleware(['updateOnlineStatus','verifyEmail'])->group(fu
         Route::get('/destroy',[CartController::class, 'destroy'])->name('destroy');
 
         Route::get('/item/destroy',[CartController::class, 'destroy_item'])->name('item.destroy');
+
+        Route::get('/checkout/success',[CartController::class, 'success'])->name('checkout.success');
+
+        Route::get('/checkout/cancel',[CartController::class, 'cancel'])->name('checkout.cancel');
+
+        Route::get('/create-coupon',[CartController::class, 'tempCoupon'])->name('coupon.store');
+
+        Route::get('/checkout-details',[CartController::class, 'checkoutIndex'])->name('checkout.detail');
     });
 
     //Book 

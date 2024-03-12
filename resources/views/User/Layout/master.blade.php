@@ -23,5 +23,20 @@
 </body>
 @include('User.Shared.footer.foot-link')
 @yield('script')
+<script>
+    @if (session()->has('error'))
+        Toast.fire({
+            icon: 'error',
+            title: `{{session()->get('error')}}`
+        })
+    @endif
+
+    @if (session()->has('success'))
+        Toast.fire({
+            icon: 'success',
+            title: `{{session()->get('success')}}`
+        })
+    @endif
+</script>
 
 </html>

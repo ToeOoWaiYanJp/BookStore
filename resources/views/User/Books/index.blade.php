@@ -9,7 +9,7 @@
                         <input type="hidden" value="" name="book" id="book_id">
                         <p class="mt-4">Choose the format that you would like to purchase..</p>
                         <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" name="format" id="inlineRadio1" value="1e+1h"
+                            <input class="form-check-input" type="radio" name="format" id="inlineRadio1" value="1e_1h"
                                 checked>
                             <label class="form-check-label" for="inlineRadio1">EBook + Hard Copy</label>
                         </div>

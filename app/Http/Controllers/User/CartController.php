@@ -4,9 +4,13 @@ namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
 use App\Models\Admin\Book;
+use Carbon\Carbon;
+use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Log;
+use Stripe\Checkout\Session;
+use Stripe\Customer;
 
 class CartController extends Controller
 {
@@ -15,9 +19,6 @@ class CartController extends Controller
      */
     public function index()
     {
-        // Cookie::queue(
-        //     Cookie::forget('cart')
-        // );
         $cart = [];
         $data = json_decode(Cookie::get('cart'), true);
         if ($data) {
@@ -38,14 +39,12 @@ class CartController extends Controller
             }
         }
         $subTotal = 0;
-        $Total = 0;
         if (!empty($cart)) {
             foreach ($cart as $value) {
                 $subTotal += $value['price'] * $value['quantity'];
-                $Total = $subTotal + ($subTotal * 0.1);
             }
         }
-        return view('User.Cart.index', compact('cart', 'subTotal', 'Total'));
+        return view('User.Cart.index', compact('cart', 'subTotal'));
     }
 
     /**
@@ -63,7 +62,7 @@ class CartController extends Controller
     {
         $format = $request->format;
 
-        if ($format === "1e+1h") {
+        if ($format === "1e_1h") {
             $price = $book->getBookPrice();
             $formatName = "EBook + Hard Copy";
         } elseif ($format === "1e" || $format === "1h") {
@@ -116,38 +115,36 @@ class CartController extends Controller
      */
     public function update(Request $request)
     {
+        $total = intval($request->total);
+
         $item = $request->item;
         $cart = json_decode(Cookie::get('cart'), true);
-        $cart[$item]['quantity'] = $request->quantity;
+
+        $priceDifference = intval($cart[$item]['price']) * (intval($request->quantity) - intval($cart[$item]['quantity']));
+        $total += $priceDifference;
+
+        $cart[$item]['quantity'] = intval($request->quantity);
         Cookie::queue('cart', json_encode($cart), 60 * 24 * 7);
 
-        $subTotal = 0;
-        $Total = 0;
-        foreach ($cart as $value) {
-            $subTotal += $value['price'] * $value['quantity'];
-            $Total = $subTotal + ($subTotal * 0.1);
-        }
+        $data['item'] = $item;
+        $data['item_total_price'] = intval($cart[$item]['price']) * intval($cart[$item]['quantity']);
+        $data['total'] = $total;
 
-        $data = [];
-        $data['item'] = $cart[$item]['book_id'];
-        $data["item_total"] = $cart[$item]['quantity'];
-        $data['item_total_price'] = $cart[$item]['price'] * $cart[$item]['quantity'];
-        $data['SubTotal'] = $subTotal;
-        $data['Total'] = $Total;
         return response()->json($data);
     }
+
 
     public function destroy_item(Request $request)
     {
         $deleteItem = $request->get('item');
         $cart = json_decode(Cookie::get('cart'), true);
         $newCart = [];
-        foreach($cart as $item => $value) {
-            if($item !== $deleteItem) {
+        foreach ($cart as $item => $value) {
+            if ($item !== $deleteItem) {
                 $newCart[$item] = $value;
             }
         }
-        Cookie::queue('cart',json_encode($newCart), 60 * 2 * 7);
+        Cookie::queue('cart', json_encode($newCart), 60 * 2 * 7);
         return redirect()->route('user.cart.index');
     }
 
@@ -159,4 +156,62 @@ class CartController extends Controller
         Cookie::queue(Cookie::forget('cart'));
         return redirect()->route('user.cart.index');
     }
+
+    public function checkoutIndex()
+    {
+        return view('User.Cart.checkout');
+    }
+
+    public function tempCoupon()
+    {
+        $stripe = new \Stripe\StripeClient(env("STRIPE_SECRET_KEY"));
+
+        // $session = $stripe->checkout->sessions->allLineItems('cs_test_b1ZpqlLbC1MIeE5J7d8qP3MbwWV0zoFmgxsJnLfttGQWNOfmaC00HCycWs');
+        // dd($session);
+
+        // dd(Carbon::now()->addMonths(12)->unix());
+
+        // $coupon = $stripe->coupons->create([
+        //     'max_redemptions' => 1,
+        //     // 'percent_off' => 20,
+        //     'amount_off' => 50 * 100,
+        //     'currency' => 'usd',
+        //     'duration' => 'once',
+        //     'redeem_by' => Carbon::now()->addMonths(1)->unix(),
+        // ]);
+
+        // $coupon = $stripe->coupons->retrieve('gHvce0Oj');
+
+        // $stripe->coupons->delete('cpsAe1LF');
+
+        // $promotionCode = $stripe->promotionCodes->create([
+        //     'coupon' => 'OjDBYgDH',
+        //     'code' => 'TESTCODE',
+        //     'restrictions' => [
+        //         'first_time_transaction' => true
+        //     ]
+        // ]);
+
+        // $promotionCode = $stripe->promotionCodes->all();
+
+        // dd($coupon);
+
+        // dd($promotionCode);
+
+    }
+
+
+    //cs_test_b1bvkbtTAuWLpA0RT7qg3ez0CkTY2VghLr4w8bcAc1gSuetUOkDQvu8RpV
+    public function success(Request $request)
+    {
+        $stripe = new \Stripe\StripeClient(env("STRIPE_SECRET_KEY"));
+        $session = $stripe->checkout->sessions->retrieve($request->get('session_id'));
+        dd($session);
+    }
+
+    public function cancel()
+    {
+    }
+
+    //kxsP5FJW
 }
