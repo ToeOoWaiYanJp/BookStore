@@ -5,6 +5,7 @@ namespace App\Http\Controllers\User;
 use App\Http\Controllers\Controller;
 use App\Models\Admin\Book;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Mpdf\Mpdf;
 
 class BookController extends Controller
@@ -69,7 +70,7 @@ class BookController extends Controller
     {
         $pages = $book->pages * 0.1;
         $mpdf = new Mpdf();
-        $mpdf->SetSourceFile(public_path('storage/'.$book->pdf));
+        $mpdf->SetSourceFile(public_path('storage/' . $book->pdf));
         for ($pageNum = 1; $pageNum <= $pages; $pageNum++) {
             $template = $mpdf->ImportPage($pageNum);
             $mpdf->UseTemplate($template);
@@ -78,5 +79,16 @@ class BookController extends Controller
             }
         }
         $mpdf->Output();
+    }
+
+    public function downloadPdf(Book $book)
+    {
+        if (Storage::disk('public')->exists($book->pdf)) {
+            $pdfPath = str_replace('/','\\',$book->pdf);
+            $filePath = public_path()."\\storage\\".$pdfPath;
+            return response()->download($filePath,$book->name.".pdf");
+        } else {
+            abort(404);
+        }
     }
 }

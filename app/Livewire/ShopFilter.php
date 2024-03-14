@@ -48,6 +48,7 @@ class ShopFilter extends Component
             $query->orderBy('name', 'desc');
         }
 
+        $query->orderBy('created_at','desc');
 
         $books = $query->paginate(9);
 

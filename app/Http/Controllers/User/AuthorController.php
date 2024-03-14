@@ -4,6 +4,7 @@ namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
 use App\Models\Admin\Author;
+use App\Models\Admin\Book;
 use Illuminate\Http\Request;
 
 class AuthorController extends Controller
@@ -21,6 +22,13 @@ class AuthorController extends Controller
      */
     public function show(Author $author)
     {
-        return view('User.Authors.view',compact('author'));
+        $bestSellers =  $author->books()
+            ->whereHas('orders', function ($query) {
+                $query->where('paid', true);
+            })->withCount('orders')
+            ->orderBy('orders_count', 'desc')
+            ->limit(6)
+            ->get();
+        return view('User.Authors.view', compact('author','bestSellers'));
     }
 }

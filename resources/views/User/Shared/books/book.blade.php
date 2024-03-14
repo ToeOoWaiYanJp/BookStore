@@ -1,7 +1,7 @@
-<div class="col-6 col-md-4 col-lg-2 px-1 px-md-2">
-    <div class="text-center border border-2 bg-white home-section-books h-100">
-        <div class="position-relative overflow-hidden">
-            <img src="{{$book->getBookCover()}}" class="img-fluid" alt="">
+<div class="col-6 col-md-3 col-lg-2 px-1 px-md-2">
+    <div class="text-center border border-2 bg-white d-flex flex-column home-section-books h-100">
+        <div class="position-relative overflow-hidden h-100">
+            <img src="{{$book->getBookCover()}}" class="h-100 w-100 object-fit-contain" alt="">
             <div
                 class="d-flex home-section-books-btn-group gap-2 justify-content-around pt-2 border-top bg-white w-100 border-secondary-subtle position-absolute">
                 <button id="setBookID" book_id="{{$book->id}}" class="btn book-btn border-0" data-bs-toggle="modal" data-bs-target="#chooseModal" {{$book->avaliable() ? '' : 'disabled' }}><i

@@ -10,13 +10,13 @@
                     <small>Price -
                         @if ($book->promotion)
                             <strong class="text-success fw-bold"><del
-                                    class="text-black-50 me-2">${{ $book->price }}</del>${{ $book->price - ($book->discount / 100) * $book->price }}</strong>
+                                    class="text-black-50 me-2">${{ $book->price }}</del>${{ number_format((float)$book->price - ($book->discount / 100) * $book->price, 2, '.', '') }}</strong>
                         @else
                             <strong class="text-success">${{ $book->price }}</strong>
                         @endif
                     </small>
                     <div class="d-flex gap-1 justify-content-center">
-                        @foreach ($book->categories->pluck('name') as $name)
+                        @foreach ($book->categories->pluck('name')->take(2) as $name)
                             <small
                                 class="text-muted bg-warning rounded-pill py-1 px-2 fw-bold">{{ $name }}</small>
                         @endforeach

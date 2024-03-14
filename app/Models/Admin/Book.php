@@ -2,6 +2,7 @@
 
 namespace App\Models\Admin;
 
+use App\Models\Order;
 use App\Models\User\Review;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -26,6 +27,10 @@ class Book extends Model
         'pdf',
         'image',
     ];
+
+    public function orders() {
+        return $this->belongsToMany(Order::class);
+    }
 
     public function author()
     {

@@ -22,10 +22,11 @@ return new class extends Migration
             $table->string('email');
             $table->string('phone');
             $table->string('discount_code')->nullable();
-            $table->integer('total');
+            $table->decimal('total',10,2);
             $table->enum('payment',['card','cod']);
             $table->boolean('paid')->default(false);
-            $table->string('session_id')->unique('session_id');
+            $table->string('session_id')->unique('session_id')->nullable();
+            $table->string('delivery_option')->nullable();
             $table->timestamps();
         });
     }

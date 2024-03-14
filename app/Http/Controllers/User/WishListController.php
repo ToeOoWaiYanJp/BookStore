@@ -27,7 +27,8 @@ class WishListController extends Controller
                     if (!$a->avaliable()) {
                         return "<span class='text-danger'>Book is out of Stock.</span>";
                     } else {
-                        return "Not Yet Added(button)";
+                        return "<button id='setBookID' book_id='".$a->id."' class='btn book-btn border-0' data-bs-toggle='modal' data-bs-target='#chooseModal'><i
+                        class='fa-solid fa-cart-shopping fs-5'></i></button>";
                     }
                 })
                 ->addColumn('removeFromWishlist', function ($a) {

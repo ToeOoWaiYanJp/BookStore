@@ -142,31 +142,35 @@
             </div>
         </div>
 
-        <div class="border bg-white bg-opacity-50 border-secondary-subtle rounded-3 p-4 my-2">
-            <h5>Gift Card Code or Coupon Code</h5>
-            <form class="d-flex gap-3 my-3">
-                <input wire:model='discountCode' type="text" placeholder="Enter code here.."
-                    class="form-control">
-                <button wire:click.prevent='applyDiscountCode()'
-                    class="btn btn-outline-dark rounded-pill">Apply</button>
-            </form>
-            @if (session()->has('apply_success'))
-                <p class="mb-0 text-success">{{ session()->get('apply_success') }}</p>
-            @endif
-            @if (session()->has('apply_error'))
-                <p class="mb-0 text-danger">{{ session()->get('apply_error') }}</p>
-            @endif
-        </div>
+        @if ($payment !== '2')
+            <div class="border bg-white bg-opacity-50 border-secondary-subtle rounded-3 p-4 my-2">
+                <h5>Gift Card Code or Coupon Code</h5>
+                <form class="d-flex gap-3 my-3">
+                    <input wire:model='discountCode' type="text" placeholder="Enter code here.."
+                        class="form-control">
+                    <button wire:click.prevent='applyDiscountCode()'
+                        class="btn btn-outline-dark rounded-pill">Apply</button>
+                </form>
+                @if (session()->has('apply_success'))
+                    <p class="mb-0 text-success">{{ session()->get('apply_success') }}</p>
+                @endif
+                @if (session()->has('apply_error'))
+                    <p class="mb-0 text-danger">{{ session()->get('apply_error') }}</p>
+                @endif
+            </div>
+        @endif
 
         <form class="d-flex flex-column gap-4 mt-4">
             <select wire:model.live='payment' name="" id="payment" class="form-select">
                 <option id="select" value="0" {{ $payment === '0' ? '' : 'disabled' }}>Select payment method
                 </option>
                 <option value="1">Card</option>
-                <option value="2">Cash on Delivery</option>
+                @if ($deliveryNeeded)
+                    <option value="2">Cash on Delivery</option>
+                @endif
             </select>
             <div>
-                <button id="place" wire:click.prevent="checkout()" class="btn btn-warning me-2"
+                <button id="place" wire:click.prevent="checkout()" class="btn btn-warning me-2 triggerLoading"
                     {{ $payment === 0 ? 'disabled' : '' }}>Place my Order</button>
                 <a href="{{ route('user.book.index') }}" class="btn btn-outline-success">Return to Shopping</a>
             </div>

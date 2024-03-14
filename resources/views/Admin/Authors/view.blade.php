@@ -57,7 +57,7 @@
                         <div>
                             <label for="name" class="fw-bold text-secondary mb-1">Author's name: </label>
                             <input type="text" name="name" id="name" class="form-control"
-                                placeholder="Enter Author's Name" value={{ $author->name }}>
+                                placeholder="Enter Author's Name" value="{{ $author->name }}">
                             @error('name')
                                 <p class="text-danger">{{ $message }}</p>
                             @enderror

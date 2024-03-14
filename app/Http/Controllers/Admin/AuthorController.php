@@ -111,6 +111,11 @@ class AuthorController extends Controller
     {
         $author->categories()->detach();
         Image::deleteImage($author->image);
+        $books = $author->books;
+        foreach($books as $book) {
+            $book->categories()->detach();
+            $book->delete();
+        }
         $author->delete();
         return redirect()->route('admin.author.index')->with('delete','Author');
     }

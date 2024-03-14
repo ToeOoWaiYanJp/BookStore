@@ -11,7 +11,7 @@ class Author extends Component
     public $author;
     public function render()
     {
-        $query = AdminAuthor::query();
+        $query = AdminAuthor::query()->latest();
         if(!empty($this->author)) {
             $query->where('name','like',"%".$this->author."%");
         }

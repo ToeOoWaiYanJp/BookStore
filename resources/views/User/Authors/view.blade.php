@@ -102,9 +102,18 @@
                             <h5 class="fw-bold m-0 author-details-head text-muted">Best Sellers by Author: </h5>
                         </div>
                         <div class="row row-gap-2 mx-0 mx-md-3">
-                            <div class="d-flex justify-content-center">
+                            {{-- <div class="d-flex justify-content-center">
                                 <p class="mb-0 text-danger">Not Yet Added</p>
-                            </div>
+                            </div> --}}
+                            @if (count($bestSellers))
+                                @foreach ($bestSellers as $book)
+                                    @include('User.Shared.books.book')
+                                @endforeach
+                            @else
+                                <div class="d-flex justify-content-center">
+                                    <p class="mb-0">There is currently no book.</p>
+                                </div>
+                            @endif
                         </div>
                         <!-- best sellers author section end -->
                         <hr class="text-secondary my-4">

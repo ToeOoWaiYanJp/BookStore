@@ -3,6 +3,9 @@
 namespace App\Livewire;
 
 use App\Models\Admin\Book;
+use App\Models\GiftCard;
+use App\Models\Order;
+use Carbon\Carbon;
 use Exception;
 use Illuminate\Support\Facades\Cookie;
 use Livewire\Attributes\Rule;
@@ -85,10 +88,10 @@ class CheckOut extends Component
         }
         Cookie::queue('cart', json_encode($data), 60 * 24 * 7);
 
-        if($this->cart) {
+        if ($this->cart) {
             $newCart = [];
-            foreach($this->cart as $key=>$value) {
-                if($key !== "delivery") {
+            foreach ($this->cart as $key => $value) {
+                if ($key !== "delivery") {
                     $newCart[$key] = $value;
                 }
             }
@@ -170,7 +173,12 @@ class CheckOut extends Component
 
         if ($this->deliveryNeeded === false) {
             $this->removeDelivery();
+            if (!auth()->check()) {
+                return redirect()->route('user.register')->with('error','You need to be login to be able to purchase Ebook and Gift Cards.');
+            }
         }
+
+        // dd($this->cart);
     }
 
     public function changeDeliveryOption($id, $name, $price)
@@ -189,6 +197,7 @@ class CheckOut extends Component
 
     public function saveBillingDetails()
     {
+        $this->validate();
         $detail = json_decode(Cookie::get('billing_details'), true);
         $detail['first_name'] = $this->firstName;
         $detail['last_name'] = $this->lastName;
@@ -214,30 +223,78 @@ class CheckOut extends Component
         if ($this->payment === "1") {
             $this->cardCheckout();
         }
+        if ($this->payment === "2") {
+            $this->codCheckout();
+        }
     }
 
-    //gHvce0Oj
-    //YgMSpSSh
-    //cs_test_b1ZpqlLbC1MIeE5J7d8qP3MbwWV0zoFmgxsJnLfttGQWNOfmaC00HCycWs
     public function applyDiscountCode()
     {
         $stripe = new \Stripe\StripeClient(env("STRIPE_SECRET_KEY"));
         try {
-            $coupon = $stripe->coupons->retrieve($this->discountCode);
-            if ($coupon->valid) {
-                $this->coupon['id'] = $coupon->id;
-                $this->coupon['amount_off'] = $coupon->amount_off;
-                $this->coupon['percent_off'] = $coupon->percent_off;
-                $discount = $coupon->percent_off ? $coupon->percent_off . " percent off." : $coupon->amount_off / 100 . "$ amount off.";
-                return session()->flash('apply_success', "Coupon has been applied. You will now get " . $discount);
-            } else {
+            $gift_card = GiftCard::where('code', $this->discountCode)->where('paid', true)->where('used', true)->where('to', $this->email)->first();
+            if ($gift_card) {
                 $this->reset('coupon');
-                return session()->flash('apply_error', "Coupon is not valid or has expired");
+                return session()->flash('apply_error', "Coupon already used.");
+            } else {
+                $coupon = $stripe->coupons->retrieve($this->discountCode);
+                if ($coupon->valid) {
+                    $GiftCard = GiftCard::where('code', $coupon->id)->first();
+                    if (!empty($GiftCard)) {
+                        if ($GiftCard->to === $this->email && $GiftCard->paid && !$GiftCard->used) {
+                            $this->coupon['id'] = $coupon->id;
+                            $this->coupon['amount_off'] = $coupon->amount_off;
+                            $this->coupon['percent_off'] = $coupon->percent_off;
+                            $discount = $coupon->percent_off ? $coupon->percent_off . " percent off." : $coupon->amount_off / 100 . "$ amount off.";
+                            return session()->flash('apply_success', "Coupon has been applied. You will now get " . $discount);
+                        } else {
+                            $this->reset('coupon');
+                            return session()->flash('apply_error', "Coupon is not valid or has expired");
+                        }
+                    } else {
+                        $this->coupon['id'] = $coupon->id;
+                        $this->coupon['amount_off'] = $coupon->amount_off;
+                        $this->coupon['percent_off'] = $coupon->percent_off;
+                        $discount = $coupon->percent_off ? $coupon->percent_off . " percent off." : $coupon->amount_off / 100 . "$ amount off.";
+                        return session()->flash('apply_success', "Coupon has been applied. You will now get " . $discount);
+                    }
+                } else {
+                    $this->reset('coupon');
+                    return session()->flash('apply_error', "Coupon is not valid or has expired");
+                }
             }
         } catch (Exception $e) {
             $this->reset('coupon');
             return session()->flash('apply_error', $e->getMessage());
         }
+    }
+
+    public function codCheckout()
+    {
+        if ($this->total <= 0) {
+            $this->total = 0;
+        }
+        $data = [
+            'first_name' => $this->firstName,
+            'last_name' => $this->lastName,
+            'country' => $this->country,
+            'township' => $this->township,
+            'address' => $this->address,
+            'zip_code' => $this->zipCode,
+            'email' => $this->email,
+            'phone' => $this->phone,
+            'total' => $this->total,
+            'payment' => 'cod',
+        ];
+        if (!empty($this->cart['delivery'])) {
+            $data['delivery_option'] = $this->cart['delivery']['name'];
+        }
+
+        $order = Order::create($data);
+
+        $this->createOrder($order);
+
+        return redirect()->route('user.cart.checkout.success');
     }
 
     public function cardCheckout()
@@ -302,9 +359,73 @@ class CheckOut extends Component
                     'cancel_url' => route('user.cart.checkout.cancel', [], true),
                 ]);
             }
+
+            if ($this->total <= 0) {
+                $this->total = 0;
+            }
+
+            $data = [
+                'first_name' => $this->firstName,
+                'last_name' => $this->lastName,
+                'country' => $this->country,
+                'township' => $this->township,
+                'address' => $this->address,
+                'zip_code' => $this->zipCode,
+                'email' => $this->email,
+                'phone' => $this->phone,
+                'total' => $this->total,
+                'payment' => 'card',
+                'session_id' => $checkout_session->id
+            ];
+            if (!empty($this->coupon)) {
+                $data['discount_code'] = $this->coupon['id'];
+            }
+            if (!empty($this->cart['delivery'])) {
+                $data['delivery_option'] = $this->cart['delivery']['name'];
+            }
+            $order = Order::create($data);
+
+            $this->createOrder($order);
+
             return redirect($checkout_session->url);
         } catch (Exception $e) {
             return redirect()->back()->with('error', $e->getMessage());
+        }
+    }
+
+    public function createOrder(Order $order)
+    {
+        $stripe = new \Stripe\StripeClient(env("STRIPE_SECRET_KEY"));
+
+        foreach ($this->cart as $key => $value) {
+            if (strpos($key, 'book_') === 0) {
+                if ($value['format'] === "EBook") {
+                    $format = "1e";
+                }
+                if ($value['format'] === "Hard Copy") {
+                    $format = "1h";
+                }
+                if ($value['format'] === "EBook + Hard Copy") {
+                    $format = "1e_1h";
+                }
+                $order->books()->attach($value['book_id'], ['format' => $format, 'quantity' => $value['quantity']]);
+            }
+            if (strpos($key, 'gift_card') === 0) {
+                $coupon = $stripe->coupons->create([
+                    'max_redemptions' => 1,
+                    'amount_off' => intval($value['price']) * 100,
+                    'currency' => 'usd',
+                    'duration' => 'once',
+                ]);
+                $giftCard = GiftCard::create([
+                    'code' => $coupon->id,
+                    'from' => $value['from'],
+                    'to' => $value['to'],
+                    'amount' => intval($value['price']),
+                    'description' => $value['description'],
+                ]);
+                $order->giftCards()->attach($giftCard->id);
+            }
         }
     }
 }

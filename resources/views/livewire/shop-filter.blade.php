@@ -8,7 +8,7 @@
                 <option value="name_a_z">Name (A to Z)</option>
                 <option value="name_z_a">Name (Z to A)</option>
             </select>
-            <div class="d-flex flex-column gap-2 mb-4">
+            <div class="d-flex flex-column gap-2 mb-4" style="overflow-y:scroll; height: 35vh;">
                 <h6 class="fw-bold border-bottom border-dark-subtle m-0 pb-2">Category<i
                         class="fa-solid fa-list ms-2"></i></h6>
                 @if (!empty($categories))
@@ -18,7 +18,7 @@
                     @endforeach
                 @endif
             </div>
-            <div class="d-flex flex-column gap-2 mb-4">
+            <div class="d-flex flex-column gap-2 mb-4" style="overflow-y:scroll; height: 35vh;">
                 <h6 class="fw-bold border-bottom border-dark-subtle m-0 pb-2">Author<i
                         class="fa-solid fa-person ms-2"></i></h6>
                 @if (!empty($authors))

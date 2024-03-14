@@ -69,6 +69,8 @@ Route::name('user.')->middleware(['updateOnlineStatus','verifyEmail'])->group(fu
         Route::get('/{book}', [UserBookController::class, 'show'])->name('show');
 
         Route::get('/{book}/pdf',[UserBookController::class, 'samplePDF'])->name('show.pdf');
+
+        Route::get('/{book}/pdfDownload',[UserBookController::class, 'downloadPdf'])->name('download.pdf');
     });
 
     //Authors 
@@ -103,6 +105,8 @@ Route::name('user.')->middleware(['updateOnlineStatus','verifyEmail'])->group(fu
         //Profile
 
         Route::resource('/profile', ProfileController::class)->parameters(['profile' => 'user'])->only(['show', 'edit', 'update']);
+
+        Route::get('/myBooks',[ProfileController::class, 'myBooks'])->name('profile.mybooks');
 
         Route::patch('/profile/image/{user}', [ProfileController::class, 'updateImage'])->name('profile.image');
 

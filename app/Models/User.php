@@ -58,4 +58,8 @@ class User extends Authenticatable
     public function wishlists() {
         return $this->belongsToMany(Book::class);
     }
+
+    public function orders() {
+        return $this->hasMany(Order::class,'email','email');
+    }
 }

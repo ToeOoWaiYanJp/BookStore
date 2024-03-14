@@ -107,7 +107,7 @@ $(document).ready(function () {
 
   $(document).on('click', '#addCart1', function () {
     let book_id = $(this).attr('book_id');
-    var selectedValue = $('input[name="format"]').val();
+    var selectedValue = $('input[name="formatBook"]').val();
     $.ajax({
       type: 'GET',
       url: 'http://localhost:8000/cart/book/' + book_id,

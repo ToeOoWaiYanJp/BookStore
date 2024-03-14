@@ -37,7 +37,7 @@
     </div>
     <!-- hero section end  -->
 
-    
+
     <!-- Modal Pop-up start -->
     <!-- Add to Cart Choose Modal -->
     <div class="modal fade" id="chooseModal" tabindex="-1" aria-labelledby="chooseModalLabel" aria-hidden="true">
@@ -47,7 +47,8 @@
                     <input type="hidden" value="" name="book" id="book_id">
                     <p class="mt-4">Choose the format that you would like to purchase..</p>
                     <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="format" id="inlineRadio1" value="1e_1h" checked>
+                        <input class="form-check-input" type="radio" name="format" id="inlineRadio1" value="1e_1h"
+                            checked>
                         <label class="form-check-label" for="inlineRadio1">EBook + Hard Copy</label>
                     </div>
                     <div class="form-check form-check-inline">
@@ -59,8 +60,10 @@
                         <label class="form-check-label" for="inlineRadio3">Hard Copy</label>
                     </div>
                     <div class="modal-footer d-flex justify-content-center">
-                        <button id="addCart" type="submit" class="btn btn-warning px-4 py-1 fw-bold">Choose Format</button>
-                        <button id="closeChooseModal" type="button" class="btn btn-danger px-4 py-1" data-bs-dismiss="modal">Cancel</button>
+                        <button id="addCart" type="submit" class="btn btn-warning px-4 py-1 fw-bold">Choose
+                            Format</button>
+                        <button id="closeChooseModal" type="button" class="btn btn-danger px-4 py-1"
+                            data-bs-dismiss="modal">Cancel</button>
                     </div>
                 </div>
             </div>
@@ -112,7 +115,8 @@
                 <div class="col-4 col-lg-4 col-xl-3 px-2 px-lg-3 px-xl-5 py-0 py-md-3 my-2">
                     <div class="text-center shadow bg-white rounded-pill"
                         style="border-top: 2px solid #00b315;border-bottom: 2px solid #00b315">
-                        <a href="itsWorking" class="d-block px-3 py-2 py-md-4 rounded-pill text-decoration-none text-dark">
+                        <a href="itsWorking"
+                            class="d-block px-3 py-2 py-md-4 rounded-pill text-decoration-none text-dark">
                             <i class="fa-solid fa-network-wired fs-1 category-logo" style="color: #00b315;"></i>
                             <h4 class="fw-bold opacity-75 mt-0 mt-md-2 category-text">Network</h4>
                         </a>
@@ -188,9 +192,9 @@
         <hr>
         <div class="d-flex justify-content-between align-items-center mb-4 px-2">
             <h4 class="fw-bold m-0">Best Sellers</h4>
-            @if (!empty($bestSellers) && $bestSellers->count() > 6)
-                <a href="#" class="btn btn-warning fw-bold opacity-75 shadow-sm rounded-0">View all
-                    ({{ $bestSellers->count() }})</a>
+            @if (!empty($bestSellers) && $bestSellers->count() === 6)
+                <a href="{{ route('user.book.index') }}"
+                    class="btn btn-warning fw-bold opacity-75 shadow-sm rounded-0">View all</a>
             @endif
         </div>
         <div class="row row-gap-2 mx-0 mx-md-5">
@@ -210,9 +214,9 @@
         <hr>
         <div class="d-flex justify-content-between align-items-center mb-4 px-2">
             <h4 class="fw-bold m-0">Promotion Deals</h4>
-            @if (!empty($promotions) && $promotions->count() > 6)
-                <a href="#" class="btn btn-warning fw-bold opacity-75 shadow-sm rounded-0">View all
-                    ({{ $promotions->count() }})</a>
+            @if (!empty($promotions) && $promotions->count() === 6)
+                <a href="{{ route('user.book.index') }}"
+                    class="btn btn-warning fw-bold opacity-75 shadow-sm rounded-0">View all</a>
             @endif
         </div>
         <div class="row row-gap-3 mx-0 mx-md-5">
@@ -273,9 +277,8 @@
     <div class="container-lg p-0 mb-5">
         <div class="d-flex justify-content-between align-items-center mb-4 px-2">
             <h4 class="fw-bold m-0">Books Coming Soon</h4>
-            @if (!empty($upcomings) && $upcomings->count() > 6)
-                <a href="#" class="btn btn-warning fw-bold opacity-75 shadow-sm rounded-0">View all
-                    ({{ $upcomings->count() }})</a>
+            @if (!empty($upcomings) && $upcomings->count() === 6)
+                <a href="{{route('user.book.index')}}" class="btn btn-warning fw-bold opacity-75 shadow-sm rounded-0">View all</a>
             @endif
         </div>
         <div class="row row-gap-2 mx-0 mx-md-5">
@@ -295,9 +298,8 @@
         <hr>
         <div class="d-flex justify-content-between align-items-center mb-4 px-2">
             <h4 class="fw-bold m-0">New Books</h4>
-            @if (!empty($news) && $news->count() > 6)
-                <a href="#" class="btn btn-warning fw-bold opacity-75 shadow-sm rounded-0">View all
-                    ({{ $news->count() }})</a>
+            @if (!empty($news) && $news->count() === 6)
+                <a href="{{route('user.book.index')}}" class="btn btn-warning fw-bold opacity-75 shadow-sm rounded-0">View all</a>
             @endif
         </div>
         <div class="row row-gap-2 mx-0 mx-md-5">
@@ -315,109 +317,109 @@
     <!-- start of Features single horizontal block with three blocks -->
 
     <!-- <div class="container pb-4">
-                                                                                    <div class="row align-items-center shadow">
-                                                                                        <div class="col col-sm-12 col-md-6 p-3">
-                                                                                            <img src="https://s3.amazonaws.com/assets.mockflow.com/app/wireframepro/blockui/M0979ebf0821e39258b28fb62df1f76f91645677288480/assets/M73e9b7dbcaad307eb6d39991870426651645682533020/12.svg" alt="" />
-                                                                                        </div>
-                                                                                        <div class="col col-sm-12 col-md-6 p-3">
-                                                                                            <div class="">
-                                                                                                <h1 class="fs-3 fw-bolder">
-                                                                                                    Ready made app components for quick designing
-                                                                                                </h1>
-                                                                                                <p class="fs-5 fw-normal">
-                                                                                                    Designing with various categories of app, with multiple
-                                                                                                    components , by importing from store.
-                                                                                                </p>
+                                                                                        <div class="row align-items-center shadow">
+                                                                                            <div class="col col-sm-12 col-md-6 p-3">
+                                                                                                <img src="https://s3.amazonaws.com/assets.mockflow.com/app/wireframepro/blockui/M0979ebf0821e39258b28fb62df1f76f91645677288480/assets/M73e9b7dbcaad307eb6d39991870426651645682533020/12.svg" alt="" />
                                                                                             </div>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                    <div class="row py-4 h-100 gap-3 gap-md-0">
-                                                                                        <div class="col-md-4">
-                                                                                            <div class="card p-2 bg-white shadow">
-                                                                                                <img src="https://s3.amazonaws.com/assets.mockflow.com/app/wireframepro/blockui/M0979ebf0821e39258b28fb62df1f76f91645677288480/assets/M20673966833bf8c05118bf16a38b849c1645782775352/18.svg" alt="" class="card-img-top features-img" />
-                                                                                                <div class="card-body my-3">
-                                                                                                    <h5 class="card-title fw-bold">Ready made packs</h5>
-                                                                                                    <p class="card-text">
-                                                                                                        Having n number of ready made components, to have quick drag and
-                                                                                                        drop facilities.
+                                                                                            <div class="col col-sm-12 col-md-6 p-3">
+                                                                                                <div class="">
+                                                                                                    <h1 class="fs-3 fw-bolder">
+                                                                                                        Ready made app components for quick designing
+                                                                                                    </h1>
+                                                                                                    <p class="fs-5 fw-normal">
+                                                                                                        Designing with various categories of app, with multiple
+                                                                                                        components , by importing from store.
                                                                                                     </p>
                                                                                                 </div>
                                                                                             </div>
                                                                                         </div>
-                                                                                        <div class="col-md-4">
-                                                                                            <div class="card p-2 bg-white shadow">
-                                                                                                <img src="https://s3.amazonaws.com/assets.mockflow.com/app/wireframepro/blockui/M0979ebf0821e39258b28fb62df1f76f91645677288480/assets/M9b6d63bdeec9a887999558d140cbbb291645678448623/1.svg" alt="" class="card-img-top features-img" />
-                                                                                                <div class="card-body my-3">
-                                                                                                    <h5 class="card-title fw-bold">Store Items</h5>
-                                                                                                    <p class="card-text">
-                                                                                                        Download quickly the templates shared by pulic users and to
-                                                                                                        boost speed.
-                                                                                                    </p>
+                                                                                        <div class="row py-4 h-100 gap-3 gap-md-0">
+                                                                                            <div class="col-md-4">
+                                                                                                <div class="card p-2 bg-white shadow">
+                                                                                                    <img src="https://s3.amazonaws.com/assets.mockflow.com/app/wireframepro/blockui/M0979ebf0821e39258b28fb62df1f76f91645677288480/assets/M20673966833bf8c05118bf16a38b849c1645782775352/18.svg" alt="" class="card-img-top features-img" />
+                                                                                                    <div class="card-body my-3">
+                                                                                                        <h5 class="card-title fw-bold">Ready made packs</h5>
+                                                                                                        <p class="card-text">
+                                                                                                            Having n number of ready made components, to have quick drag and
+                                                                                                            drop facilities.
+                                                                                                        </p>
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                            <div class="col-md-4">
+                                                                                                <div class="card p-2 bg-white shadow">
+                                                                                                    <img src="https://s3.amazonaws.com/assets.mockflow.com/app/wireframepro/blockui/M0979ebf0821e39258b28fb62df1f76f91645677288480/assets/M9b6d63bdeec9a887999558d140cbbb291645678448623/1.svg" alt="" class="card-img-top features-img" />
+                                                                                                    <div class="card-body my-3">
+                                                                                                        <h5 class="card-title fw-bold">Store Items</h5>
+                                                                                                        <p class="card-text">
+                                                                                                            Download quickly the templates shared by pulic users and to
+                                                                                                            boost speed.
+                                                                                                        </p>
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                            <div class="col-md-4">
+                                                                                                <div class="card p-2 bg-white shadow">
+                                                                                                    <img src="https://s3.amazonaws.com/assets.mockflow.com/app/wireframepro/blockui/M0979ebf0821e39258b28fb62df1f76f91645677288480/assets/M6df824ec6823f4e21531943890eb1e851645782640900/17.svg" alt="" class="card-img-top features-img" />
+                                                                                                    <div class="card-body my-3">
+                                                                                                        <h5 class="card-title fw-bold">Quick Tools</h5>
+                                                                                                        <p class="card-text">
+                                                                                                            The tooling lists, which have the multiple categories, to faster
+                                                                                                            usage.
+                                                                                                        </p>
+                                                                                                    </div>
                                                                                                 </div>
                                                                                             </div>
                                                                                         </div>
-                                                                                        <div class="col-md-4">
-                                                                                            <div class="card p-2 bg-white shadow">
-                                                                                                <img src="https://s3.amazonaws.com/assets.mockflow.com/app/wireframepro/blockui/M0979ebf0821e39258b28fb62df1f76f91645677288480/assets/M6df824ec6823f4e21531943890eb1e851645782640900/17.svg" alt="" class="card-img-top features-img" />
-                                                                                                <div class="card-body my-3">
-                                                                                                    <h5 class="card-title fw-bold">Quick Tools</h5>
-                                                                                                    <p class="card-text">
-                                                                                                        The tooling lists, which have the multiple categories, to faster
-                                                                                                        usage.
-                                                                                                    </p>
-                                                                                                </div>
-                                                                                            </div>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                </div> -->
+                                                                                    </div> -->
 
     <!-- end of Features single horizontal block with three blocks -->
 
     <!-- <div class="container-lg mt-3 mb-5 d-flex flex-column gap-5">
-                                                                                    <h3 class="text-center text-decoration-underline">Our Authors</h3>
-                                                                                    <div class="row align-items-center border-bottom border-dark-subtle">
-                                                                                        <div class="col-md-4 p-0">
-                                                                                            <img src="./img/bg_test.jpg" class="w-100 h-100 object-fit-cover" alt="">
+                                                                                        <h3 class="text-center text-decoration-underline">Our Authors</h3>
+                                                                                        <div class="row align-items-center border-bottom border-dark-subtle">
+                                                                                            <div class="col-md-4 p-0">
+                                                                                                <img src="./img/bg_test.jpg" class="w-100 h-100 object-fit-cover" alt="">
+                                                                                            </div>
+                                                                                            <div class="col-md-8 px-5 py-3">
+                                                                                                <p class="fs-4 fw-bold">Aung Zay</p>
+                                                                                                <small>
+                                                                                                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                                                                                                    Vero id minima minus repellendus qui fugit eius odio, aperiam accusantium?
+                                                                                                     Accusamus eligendi impedit maiores pariatur officia nisi id voluptates
+                                                                                                      eaque atque!
+                                                                                                </small>
+                                                                                            </div>
                                                                                         </div>
-                                                                                        <div class="col-md-8 px-5 py-3">
-                                                                                            <p class="fs-4 fw-bold">Aung Zay</p>
-                                                                                            <small>
-                                                                                                Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                                                                                Vero id minima minus repellendus qui fugit eius odio, aperiam accusantium?
-                                                                                                 Accusamus eligendi impedit maiores pariatur officia nisi id voluptates
-                                                                                                  eaque atque!
-                                                                                            </small>
+                                                                                        <div class="row align-items-center border-bottom border-dark-subtle">
+                                                                                            <div class="col-md-4 p-0">
+                                                                                                <img src="./img/bg_test.jpg" class="w-100 h-100 object-fit-cover" alt="">
+                                                                                            </div>
+                                                                                            <div class="col-md-8 px-5 py-3">
+                                                                                                <p class="fs-4 fw-bold">Aung Zay</p>
+                                                                                                <small>
+                                                                                                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                                                                                                    Vero id minima minus repellendus qui fugit eius odio, aperiam accusantium?
+                                                                                                     Accusamus eligendi impedit maiores pariatur officia nisi id voluptates
+                                                                                                      eaque atque!
+                                                                                                </small>
+                                                                                            </div>
                                                                                         </div>
-                                                                                    </div>
-                                                                                    <div class="row align-items-center border-bottom border-dark-subtle">
-                                                                                        <div class="col-md-4 p-0">
-                                                                                            <img src="./img/bg_test.jpg" class="w-100 h-100 object-fit-cover" alt="">
+                                                                                        <div class="row align-items-center border-bottom border-dark-subtle">
+                                                                                            <div class="col-md-4 p-0">
+                                                                                                <img src="./img/bg_test.jpg" class="w-100 h-100 object-fit-cover" alt="">
+                                                                                            </div>
+                                                                                            <div class="col-md-8 px-5 py-3">
+                                                                                                <p class="fs-4 fw-bold">Aung Zay</p>
+                                                                                                <small>
+                                                                                                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                                                                                                    Vero id minima minus repellendus qui fugit eius odio, aperiam accusantium?
+                                                                                                     Accusamus eligendi impedit maiores pariatur officia nisi id voluptates
+                                                                                                      eaque atque!
+                                                                                                </small>
+                                                                                            </div>
                                                                                         </div>
-                                                                                        <div class="col-md-8 px-5 py-3">
-                                                                                            <p class="fs-4 fw-bold">Aung Zay</p>
-                                                                                            <small>
-                                                                                                Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                                                                                Vero id minima minus repellendus qui fugit eius odio, aperiam accusantium?
-                                                                                                 Accusamus eligendi impedit maiores pariatur officia nisi id voluptates
-                                                                                                  eaque atque!
-                                                                                            </small>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                    <div class="row align-items-center border-bottom border-dark-subtle">
-                                                                                        <div class="col-md-4 p-0">
-                                                                                            <img src="./img/bg_test.jpg" class="w-100 h-100 object-fit-cover" alt="">
-                                                                                        </div>
-                                                                                        <div class="col-md-8 px-5 py-3">
-                                                                                            <p class="fs-4 fw-bold">Aung Zay</p>
-                                                                                            <small>
-                                                                                                Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                                                                                Vero id minima minus repellendus qui fugit eius odio, aperiam accusantium?
-                                                                                                 Accusamus eligendi impedit maiores pariatur officia nisi id voluptates
-                                                                                                  eaque atque!
-                                                                                            </small>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                </div> -->
+                                                                                    </div> -->
 
     <!-- start of FAQ section -->
 

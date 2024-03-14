@@ -4,6 +4,8 @@ namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
 use App\Models\Admin\Book;
+use App\Models\GiftCard;
+use App\Models\Order;
 use Carbon\Carbon;
 use Exception;
 use Illuminate\Http\Request;
@@ -164,6 +166,16 @@ class CartController extends Controller
 
     public function tempCoupon()
     {
+        // dd(json_decode(Cookie::get('cart'),true));
+
+        // $giftCard = GiftCard::create([
+        //     'code' => "8NaiF3zP",
+        //     'from' => "toeoowaiyan4252@gmail.com",
+        //     'to' => "toeoowaiyan4252@gmail.com",
+        //     'amount' => 50,
+        //     'description' => "fuck you man.",
+        // ]);
+
         $stripe = new \Stripe\StripeClient(env("STRIPE_SECRET_KEY"));
 
         // $session = $stripe->checkout->sessions->allLineItems('cs_test_b1ZpqlLbC1MIeE5J7d8qP3MbwWV0zoFmgxsJnLfttGQWNOfmaC00HCycWs');
@@ -182,7 +194,7 @@ class CartController extends Controller
 
         // $coupon = $stripe->coupons->retrieve('gHvce0Oj');
 
-        // $stripe->coupons->delete('cpsAe1LF');
+        // $stripe->coupons->delete('8NaiF3zP');
 
         // $promotionCode = $stripe->promotionCodes->create([
         //     'coupon' => 'OjDBYgDH',
@@ -194,7 +206,11 @@ class CartController extends Controller
 
         // $promotionCode = $stripe->promotionCodes->all();
 
-        // dd($coupon);
+        // $coupon = $stripe->coupons->all();
+
+        $coupon = $stripe->coupons->retrieve('Ifwm36fZ');
+
+        dd($coupon);
 
         // dd($promotionCode);
 
@@ -205,8 +221,41 @@ class CartController extends Controller
     public function success(Request $request)
     {
         $stripe = new \Stripe\StripeClient(env("STRIPE_SECRET_KEY"));
-        $session = $stripe->checkout->sessions->retrieve($request->get('session_id'));
-        dd($session);
+        $session_id = $request->get('session_id');
+        if (!empty($session_id)) {
+            $order = Order::where('session_id', $session_id)->where('paid', false)->first();
+            if ($order) {
+                $order->paid = true;
+                $GiftCard = GiftCard::where('code', $order->discount_code)->first();
+                if (!empty($GiftCard)) {
+                    $GiftCard->used = true;
+                    $stripe->coupons->delete($GiftCard->code);
+                    $GiftCard->save();
+                }
+                if ($order->giftCards()->count() > 0) {
+                    foreach ($order->giftCards as $giftCard) {
+                        $giftCard->paid = true;
+                        $giftCard->save();
+                    }
+                }
+                if ($order->books()->count() > 0) {
+                    foreach ($order->books as $book) {
+                        if (strpos($book->pivot->format, '1h') !== false) {
+                            $book->stock -= 1;
+                            $book->save();
+                        }
+                    }
+                }
+                $order->save();
+                Cookie::queue(Cookie::forget('cart'));
+                return view('User.Cart.success');
+            } else {
+                abort('419');
+            }
+        } else {
+            Cookie::queue(Cookie::forget('cart'));
+            return view('User.Cart.success');
+        }
     }
 
     public function cancel()

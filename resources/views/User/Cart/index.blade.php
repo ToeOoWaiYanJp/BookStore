@@ -29,7 +29,9 @@
                             </div>
                             <div class="col-3 col-md-2"><input item="{{ $item }}" id="quantity" type="number"
                                     class="form-control text-center mx-auto" min=1 value="{{ $value['quantity'] }}"
-                                    style="width: 70px;" {{ $value['format'] === 'EBook' || $value['format'] === "EBook + Hard Copy" ? 'disabled' : '' }}></div>
+                                    style="width: 70px;"
+                                    {{ $value['format'] === 'EBook' || $value['format'] === 'EBook + Hard Copy' ? 'disabled' : '' }}>
+                            </div>
                             <div class="col-3 col-md-2"><small class="d-block text-muted">total:</small><small
                                     id="{{ $item }}_total">${{ $value['price'] * $value['quantity'] }}</small></div>
                             <div class="col-3 col-md-2"><a
@@ -58,6 +60,10 @@
                         </div>
                     @endif
                 @endforeach
+            @else
+                <div class="row p-3 align-items-center border-bottom">
+                    <div>No items added to cart yet.</div>
+                </div>
             @endif
 
         </div>
@@ -75,7 +81,7 @@
                     <div class="d-flex justify-content-between">
                         <p>Subtotal: </p>
 
-                        <p id="subTotal" val='{{$subTotal}}'>${{ $subTotal }}</p>
+                        <p id="subTotal" val='{{ $subTotal }}'>${{ $subTotal }}</p>
                     </div>
                     <div class="d-flex justify-content-between">
                         <p>Tax fee: </p>
@@ -83,7 +89,7 @@
                     </div>
                     <div class="d-flex justify-content-between">
                         <p>Total: </p>
-                        <p id="total" val='{{$subTotal}}'>${{ $subTotal }}</p>
+                        <p id="total" val='{{ $subTotal }}'>${{ $subTotal }}</p>
                     </div>
                     <a href="{{ route('user.cart.checkout.detail') }}"><i class="btn btn-primary w-100 mt-3">Proceed to
                             Checkout</i></a>
@@ -112,8 +118,8 @@
                         $(`#${resp['item']}_total`).html(`$${resp['item_total_price']}`);
                         $("#subTotal").html(`$${resp['total']}`);
                         $("#total").html(`$${resp['total']}`);
-                        $("#subTotal").attr('val',resp['total']);
-                        $("#total").attr('val',resp['total']);
+                        $("#subTotal").attr('val', resp['total']);
+                        $("#total").attr('val', resp['total']);
                     },
                     error: function() {
                         console.log("no");
