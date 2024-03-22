@@ -62,4 +62,8 @@ class User extends Authenticatable
     public function orders() {
         return $this->hasMany(Order::class,'email','email');
     }
+
+    public function notifications() {
+        return $this->hasMany(Notification::class, 'email','email');
+    }
 }

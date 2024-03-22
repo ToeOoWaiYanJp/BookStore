@@ -10,6 +10,14 @@ use Yajra\DataTables\Facades\DataTables;
 
 class UserController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('role:full', [
+            'only' => [
+                'ban',
+            ]
+        ]);
+    }
     /**
      * Display a listing of the resource.
      */
@@ -25,7 +33,7 @@ class UserController extends Controller
                     $lastActive = Carbon::parse($e->last_active_at);
                     $currentDateTime = Carbon::now();
                     $timeDifference = $lastActive->diffInMinutes($currentDateTime);
-                    if($timeDifference < 5) {
+                    if ($timeDifference < 5) {
                         return "Active now";
                     } else {
                         return $lastActive->diffForHumans();
@@ -47,53 +55,5 @@ class UserController extends Controller
         $user->banned = !$user->banned;
         $user->save();
         return redirect()->route('admin.user.index')->with('success', 'User Banned');
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(User $user)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(User $user)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, User $user)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(User $user)
-    {
-        //
     }
 }

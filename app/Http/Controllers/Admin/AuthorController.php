@@ -12,6 +12,22 @@ use Yajra\DataTables\Facades\DataTables;
 
 class AuthorController extends Controller
 {
+
+    public function __construct()
+    {
+        $this->middleware('role:edit', [
+            'only' => [
+                'update',
+                'edit',
+            ]
+        ]);
+        $this->middleware('role:full', [
+            'only' => [
+                'store',
+                'destroy',
+            ]
+        ]);
+    }
     /**
      * Display a listing of the resource.
      */
@@ -60,6 +76,7 @@ class AuthorController extends Controller
      */
     public function store(AuthorRequest $request)
     {
+        $this->authorize(['role:full']);
         $validated = $request->validated();
         $validated['image'] = Image::makeImage('Authors', $request->image);
         $author = Author::create($validated);
@@ -70,20 +87,13 @@ class AuthorController extends Controller
     }
 
     /**
-     * Display the specified resource.
-     */
-    public function show(Author $author)
-    {
-        //
-    }
-
-    /**
      * Show the form for editing the specified resource.
      */
     public function edit(Author $author)
     {
+        $this->authorize(['role:edit']);
         $categories = Category::all();
-        return view('Admin.Authors.view', compact('categories','author'));
+        return view('Admin.Authors.view', compact('categories', 'author'));
     }
 
     /**
@@ -91,17 +101,18 @@ class AuthorController extends Controller
      */
     public function update(AuthorRequest $request, Author $author)
     {
+        $this->authorize(['role:edit']);
         $validated = $request->validated();
         $author->categories()->detach();
-        if($request->has('image')) {
+        if ($request->has('image')) {
             Image::deleteImage($author->image);
-            $validated['image'] = Image::makeImage('Authors',$request->image);
+            $validated['image'] = Image::makeImage('Authors', $request->image);
         }
-        foreach($validated['categories'] as $id) {
+        foreach ($validated['categories'] as $id) {
             $author->categories()->attach($id);
         }
         $author->update($validated);
-        return redirect()->route('admin.author.index')->with('update','Author');
+        return redirect()->route('admin.author.index')->with('update', 'Author');
     }
 
     /**
@@ -109,14 +120,15 @@ class AuthorController extends Controller
      */
     public function destroy(Author $author)
     {
+        $this->authorize(['role:full']);
         $author->categories()->detach();
         Image::deleteImage($author->image);
         $books = $author->books;
-        foreach($books as $book) {
+        foreach ($books as $book) {
             $book->categories()->detach();
             $book->delete();
         }
         $author->delete();
-        return redirect()->route('admin.author.index')->with('delete','Author');
+        return redirect()->route('admin.author.index')->with('delete', 'Author');
     }
 }

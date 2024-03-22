@@ -27,6 +27,7 @@ return new class extends Migration
             $table->boolean('paid')->default(false);
             $table->string('session_id')->unique('session_id')->nullable();
             $table->string('delivery_option')->nullable();
+            $table->boolean('status')->default(false);
             $table->timestamps();
         });
     }

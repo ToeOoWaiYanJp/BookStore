@@ -11,6 +11,9 @@ class Book extends Model
 {
     use HasFactory;
 
+    // protected $with = [
+    //     'author'
+    // ];
     protected $fillable = [
         'name',
         'price',

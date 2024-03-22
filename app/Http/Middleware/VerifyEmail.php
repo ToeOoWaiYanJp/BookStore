@@ -19,8 +19,7 @@ class VerifyEmail
             if (!empty(auth()->user()->email_verified_at)) {
                 return $next($request);
             } else {
-                return $next($request);
-                // abort(404);
+                return redirect()->route('user.email.verify.index');
             }
         } else {
             return $next($request);

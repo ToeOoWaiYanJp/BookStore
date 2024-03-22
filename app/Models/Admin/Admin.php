@@ -18,6 +18,7 @@ class Admin extends  Authenticatable
         'email',
         'role',
         'password',
+        'banned',
         'last_active_at',
     ];
 

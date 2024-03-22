@@ -16,7 +16,7 @@ $(document).ready(function () {
     let book_id = $(this).attr('book_id');
     $.ajax({
       type: 'GET',
-      url: 'http://localhost:8000/wishlist/toggle/' + book_id,
+      url: '/wishlist/toggle/' + book_id,
       data: {
         book: book_id
       },
@@ -47,7 +47,7 @@ $(document).ready(function () {
       if (result.isConfirmed) {
         $.ajax({
           type: 'GET',
-          url: 'http://localhost:8000/wishlist/remove/' + book_id,
+          url: '/wishlist/remove/' + book_id,
           data: {
             book: book_id
           },
@@ -110,15 +110,27 @@ $(document).ready(function () {
     var selectedValue = $('input[name="formatBook"]').val();
     $.ajax({
       type: 'GET',
-      url: 'http://localhost:8000/cart/book/' + book_id,
+      url: '/cart/book/' + book_id,
       data: {
         format: selectedValue
       },
       success: function (resp) {
-        Toast.fire({
-          icon: 'success',
-          title: "Book added to cart successfully!"
-        })
+        if (resp['status']) {
+          Toast.fire({
+            icon: 'success',
+            title: "Book added to cart successfully!"
+          })
+        }
+        if (resp['increment']) {
+          let itemCount = parseInt($("#cartItemCount").text());
+          $("#cartItemCount").text(itemCount + 1);
+        }
+        if(!resp['status']) {
+          Toast.fire({
+            icon: 'error',
+            title: resp['message']
+          })
+        }
       },
       error: function (e) {
         Toast.fire({
@@ -134,17 +146,29 @@ $(document).ready(function () {
     var selectedValue = $('input[name="format"]:checked').val();
     $.ajax({
       type: 'GET',
-      url: 'http://localhost:8000/cart/book/' + book_id,
+      url: '/cart/book/' + book_id,
       data: {
         format: selectedValue
       },
       success: function (resp) {
-        console.log(resp);
-        $("#closeChooseModal").click();
-        Toast.fire({
-          icon: 'success',
-          title: "Book added to cart successfully!"
-        })
+        if (resp['status']) {
+          $("#closeChooseModal").click();
+          Toast.fire({
+            icon: 'success',
+            title: "Book added to cart successfully!"
+          })
+        }
+        if (resp['increment']) {
+          let itemCount = parseInt($("#cartItemCount").text());
+          $("#cartItemCount").text(itemCount + 1);
+        }
+        if(!resp['status']) {
+          $("#closeChooseModal").click();
+          Toast.fire({
+            icon: 'error',
+            title: resp['message']
+          })
+        }
       },
       error: function (e) {
         Toast.fire({
@@ -155,7 +179,7 @@ $(document).ready(function () {
     })
   });
 
-  $(document).on('click','#setBookID',function() {
+  $(document).on('click', '#setBookID', function () {
     let book_id = $(this).attr('book_id');
     $("#book_id").val(book_id);
   });

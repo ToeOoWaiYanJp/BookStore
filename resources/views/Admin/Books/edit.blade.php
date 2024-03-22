@@ -193,7 +193,7 @@
             $("#author_id").on("change", function(e) {
                 $.ajax({
                     type: 'GET',
-                    url: 'http://localhost:8000/admin/book/getCategories',
+                    url: '/admin/book/getCategories',
                     data: {
                         id: e.target.value
                     },

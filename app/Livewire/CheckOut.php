@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Models\Admin\Book;
 use App\Models\GiftCard;
+use App\Models\Notification;
 use App\Models\Order;
 use Carbon\Carbon;
 use Exception;
@@ -107,6 +108,8 @@ class CheckOut extends Component
 
         $pushData = null;
 
+        $loginNeeded = false;
+
         if ($data) {
             foreach ($data as $key => $value) {
                 if (strpos($key, 'book_') === 0) {
@@ -115,12 +118,16 @@ class CheckOut extends Component
                     $pushData['name'] = $book->name;
                     $pushData['image'] = $book->image;
                     $this->cart[$key] = $pushData;
+                    if ($value['format'] === "EBook + Hard Copy" || $value['format'] === "EBook") {
+                        $loginNeeded = true;
+                    }
                 }
                 if (strpos($key, 'gift_card') === 0) {
                     $pushData = $value;
                     $pushData['name'] = "Gift Card";
                     $pushData['image'] = "img/giftCard.jpg";
                     $this->cart[$key] = $pushData;
+                    $loginNeeded = true;
                 }
                 if (strpos($key, 'delivery') === 0) {
                     $this->cart[$key] = $value;
@@ -173,11 +180,16 @@ class CheckOut extends Component
 
         if ($this->deliveryNeeded === false) {
             $this->removeDelivery();
+        }
+        if ($loginNeeded) {
             if (!auth()->check()) {
-                return redirect()->route('user.register')->with('error','You need to be login to be able to purchase Ebook and Gift Cards.');
+                return redirect()->route('user.register')->with('error', 'You need to be login to be able to purchase Ebook and Gift Cards.');
             }
         }
 
+        if (auth()->check()) {
+            $this->email = auth()->user()->email;
+        }
         // dd($this->cart);
     }
 
@@ -215,16 +227,24 @@ class CheckOut extends Component
     {
         Cookie::queue(Cookie::forget('billing_details'));
         $this->reset('firstName', 'lastName', 'country', 'township', 'address', 'zipCode', 'email', 'phone');
+        if (auth()->check()) {
+            $this->email = auth()->user()->email;
+        }
     }
 
     public function checkout()
     {
-        $this->validate();
-        if ($this->payment === "1") {
-            $this->cardCheckout();
+        try{
+            $this->validate();
+            if ($this->payment === "1") {
+                $this->cardCheckout();
+            }
+            if ($this->payment === "2") {
+                $this->codCheckout();
+            }
         }
-        if ($this->payment === "2") {
-            $this->codCheckout();
+        catch(Exception $e) {
+            return redirect()->route('user.cart.checkout.detail')->with('error','Please fill out all the fields.');
         }
     }
 
@@ -292,7 +312,20 @@ class CheckOut extends Component
 
         $order = Order::create($data);
 
-        $this->createOrder($order);
+        $order = $this->createOrder($order);
+
+        foreach($order->books as $book) {
+            $book->stock-=$book->pivot->quantity;
+            $book->save();
+        }
+
+        $notificationData = [
+            'email' => $order->email,
+            'message' => "Your cash on delivery order has been made successfully.",
+            'url' => route('user.profile.show')."#completedOrder"
+        ];
+
+        Notification::create($notificationData);
 
         return redirect()->route('user.cart.checkout.success');
     }
@@ -349,14 +382,14 @@ class CheckOut extends Component
                     'mode' => 'payment',
                     'discounts' => [['coupon' => $this->coupon['id']]],
                     'success_url' => route('user.cart.checkout.success', [], true) . "?session_id={CHECKOUT_SESSION_ID}",
-                    'cancel_url' => route('user.cart.checkout.cancel', [], true),
+                    'cancel_url' => route('user.cart.checkout.cancel', [], true)."?session_id={CHECKOUT_SESSION_ID}",
                 ]);
             } else {
                 $checkout_session = $stripe->checkout->sessions->create([
                     'line_items' => $line_items,
                     'mode' => 'payment',
                     'success_url' => route('user.cart.checkout.success', [], true) . "?session_id={CHECKOUT_SESSION_ID}",
-                    'cancel_url' => route('user.cart.checkout.cancel', [], true),
+                    'cancel_url' => route('user.cart.checkout.cancel', [], true)."?session_id={CHECKOUT_SESSION_ID}",
                 ]);
             }
 
@@ -427,5 +460,6 @@ class CheckOut extends Component
                 $order->giftCards()->attach($giftCard->id);
             }
         }
+        return $order;
     }
 }

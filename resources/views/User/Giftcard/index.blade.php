@@ -24,7 +24,7 @@
                             @csrf
                             <div>
                                 <label for="sender">From:</label>
-                                <input type="text" class="form-control" name="from" placeholder="Enter sender's email"
+                                <input type="text" readonly value="{{auth()->user()->email}}" class="form-control" name="from" placeholder="Enter sender's email"
                                     id="sender">
                                 @error('from')
                                     <span class="text-danger d-block">{{ $message }}</span>

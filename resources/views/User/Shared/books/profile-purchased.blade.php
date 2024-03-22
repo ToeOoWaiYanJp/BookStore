@@ -5,6 +5,7 @@
         </div>
         <div class="d-flex flex-column justify-content-center pb-md-3">
             <h6 class="text-white-50">{{ $book->name }}</h6>
+            <p class="mb-0 text-muted">(By: {{$book->author->name}})</p>
             <div>
                 @foreach ($book->categories()->pluck('name')->take(2) as $name)
                     <small class="rounded-pill bg-black text-secondary px-2">{{ $name }}</small>

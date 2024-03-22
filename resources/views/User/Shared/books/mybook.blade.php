@@ -8,6 +8,7 @@
         </div>
         <div class="col-6 d-flex flex-column justify-content-center pt-2">
             <h5 class="fw-bold">{{ $book->name }}</h5>
+            <p class="mb-0 text-muted">(By: {{$book->author->name}})</p>
             <p>Category:
                 @foreach ($book->categories()->pluck('name') as $name)
                     {{ $name }},

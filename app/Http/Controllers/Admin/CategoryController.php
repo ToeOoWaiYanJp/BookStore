@@ -10,6 +10,21 @@ use Yajra\DataTables\Facades\DataTables;
 
 class CategoryController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('role:edit', [
+            'only' => [
+                'edit',
+                'update',
+            ]
+        ]);
+        $this->middleware('role:full', [
+            'only' => [
+                'destroy',
+                'store',
+            ]
+        ]);
+    }
     /**
      * Display a listing of the resource.
      */
@@ -29,18 +44,10 @@ class CategoryController extends Controller
             <input type='submit' class='btn btn-outline-danger author-table-text rounded-pill' value='Delete'>
             </form>";
                 })
-                ->rawColumns(['update','delete'])
+                ->rawColumns(['update', 'delete'])
                 ->make(true);
         }
         return view('Admin.Categories.view');
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
     }
 
     /**
@@ -48,17 +55,10 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
+        $this->authorize(['role:full']);
         $validated = $request->validate(['name' => 'required|unique:categories,name']);
         Category::create($validated);
-        return redirect()->route('admin.category.index')->with('create','Category');
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Category $category)
-    {
-        //
+        return redirect()->route('admin.category.index')->with('create', 'Category');
     }
 
     /**
@@ -66,7 +66,8 @@ class CategoryController extends Controller
      */
     public function edit(Category $category)
     {
-        return view('Admin.Categories.view',compact('category'));
+        $this->authorize(['role:edit']);
+        return view('Admin.Categories.view', compact('category'));
     }
 
     /**
@@ -74,9 +75,10 @@ class CategoryController extends Controller
      */
     public function update(Request $request, Category $category)
     {
+        $this->authorize(['role:edit']);
         $validated = $request->validate(['name' => "required|unique:categories,name,$category->name,name"]);
         $category->update($validated);
-        return redirect()->route('admin.category.index')->with('update','Category');
+        return redirect()->route('admin.category.index')->with('update', 'Category');
     }
 
     /**
@@ -84,7 +86,8 @@ class CategoryController extends Controller
      */
     public function destroy(Category $category)
     {
+        $this->authorize(['role:full']);
         $category->delete();
-        return redirect()->route('admin.category.index')->with('delete','Category');
+        return redirect()->route('admin.category.index')->with('delete', 'Category');
     }
 }

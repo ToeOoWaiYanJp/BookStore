@@ -56,7 +56,8 @@
                 <div class="col-6">
                     <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
                     <input wire:model.live='email' type="email" id="email" class="form-control"
-                        placeholder="******@gmail.com">
+                        placeholder="******@gmail.com" @auth
+disabled @endauth>
                     @error('email')
                         <span class="text-danger">{{ $message }}</span>
                     @enderror

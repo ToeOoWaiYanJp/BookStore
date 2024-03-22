@@ -20,7 +20,7 @@
             <div class="col-md-7">
                 <div class="px-4 px-sm-5 py-3 bg-dark-subtle rounded mb-4 shadow">
                     <h4 class="py-3">Personal Information</h4>
-                    <form action="{{ route('user.profile.update', $user->id) }}" method="POST"
+                    <form action="{{ route('user.profile.update') }}" method="POST"
                         class="d-flex flex-column gap-4">
                         @method('PATCH')
                         @csrf

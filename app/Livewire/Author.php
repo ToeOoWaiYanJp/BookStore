@@ -5,9 +5,11 @@ namespace App\Livewire;
 use App\Http\Middleware\Admin;
 use App\Models\Admin\Author as AdminAuthor;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class Author extends Component
 {
+    use WithPagination;
     public $author;
     public function render()
     {

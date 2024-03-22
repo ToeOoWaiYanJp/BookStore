@@ -27,16 +27,73 @@
     @if (session()->has('error'))
         Toast.fire({
             icon: 'error',
-            title: `{{session()->get('error')}}`
+            title: `{{ session()->get('error') }}`
         })
     @endif
 
     @if (session()->has('success'))
         Toast.fire({
             icon: 'success',
-            title: `{{session()->get('success')}}`
+            title: `{{ session()->get('success') }}`
         })
     @endif
+
+    @auth
+    $.ajax({
+        url: "/notifications/get",
+        type: "GET",
+        success: function(resp) {
+            $("#unseenNotifications").text(resp['unseen']);
+            let innerHtml = "";
+            if (Object.keys(resp['seen']).length === 0) {
+                innerHtml = `<li class="fw-normal px-3 py-1 opacity-50">
+                    <a href="javascript:void(0)" style="color:inherit;" class="text-decoration-none">
+                        There is no notifications yet.
+                        </a>
+                        </li>`
+            } else {
+                for (let i = 0; i < resp['seen'].length; i++) {
+                    if (!resp['seen'][i]['seen']) {
+                        let link = resp['seen'][i]['url'] ? resp['seen'][i]['url'] : "javascript:void(0)";
+                        innerHtml += `  <li class="px-3 py-1 position-relative">
+                                    <a href="${link}" class="fw-normal text-decoration-none" style="color: #dee2e6;">
+                                        ${resp['seen'][i]['message']}
+                                        <span
+                                            class="position-absolute top-50 start-0 translate-middle px-2 py-1 bg-danger border border-light rounded-pill">
+                                            <span class="visually-hidden">New alerts</span>
+                                        </span>
+                                    </a>
+                                </li>`
+                    } else {
+                        let link = resp['seen'][i]['url'] ? resp['seen'][i]['url'] : "javascript:void(0)";
+                        innerHtml += `  <li class="fw-normal px-3 py-1 opacity-50">
+                                    <a href="${link}" style="color:inherit;" class="text-decoration-none">
+                                        ${resp['seen'][i]['message']}
+                                    </a>
+                                </li>
+                               `;
+                    }
+                    if(i !== resp['seen'].length - 1) {
+                        innerHtml += ` <li class="fw-normal px-3 py-1">
+                                    <hr class="dropdown-divider">
+                                </li>`;
+                    }
+                }
+            }
+            innerHtml += `  <li class="fw-normal px-3 bg-secondary bg-opacity-75 mt-2 rounded-bottom">
+                                <a href="{{ route('user.notifications.index') }}"
+                                    class="d-block w-100 text-light text-center py-2 text-decoration-none accordion">
+                                    View All Notifications <i class="fa fa-angle-double-right"></i>
+                                </a>
+                            </li>`;
+            $("#notifications").html(innerHtml);
+
+        },
+        error: function(e) {
+            console.log(e);
+        }
+    })
+    @endauth
 </script>
 
 </html>

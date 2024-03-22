@@ -57,17 +57,17 @@
                             <div id="selectFormat1"
                                 class="text-decoration-none text-dark align-self-start mb-4 p-4 border border-2 rounded border-secondary bg-primary bg-opacity-25" style="cursor: pointer;">
                                 Format : <strong>EBook+Hard Copy</strong>
-                                <div class="mt-2">Price: <span class="fw-bold">${{$book->getBookPrice()}}</span></div>
+                                <div class="mt-2">Price: <span class="fw-bold">${{number_format($book->getBookPrice(), 2, '.','')}}</span></div>
                             </div>
                             <div id="selectFormat2"
                                 class="text-decoration-none text-dark align-self-start mb-4 p-4 border border-2 rounded border-dark-subtle bg-dark-subtle opacity-75" style="cursor: pointer;">
                                 Format : <strong>EBook</strong>
-                                <div class="mt-2">Price: <span class="fw-bold">${{$book->getBookPrice() - ($book->getBookPrice() * 0.1)}}</span></div>
+                                <div class="mt-2">Price: <span class="fw-bold">${{number_format($book->getBookPrice() - ($book->getBookPrice() * 0.1), 2, '.','')}}</span></div>
                             </div>
                             <div id="selectFormat3"
                                 class="text-decoration-none text-dark align-self-start mb-4 p-4 border border-2 rounded border-dark-subtle bg-dark-subtle opacity-75" style="cursor: pointer;">
                                 Format : <strong>Hard Copy</strong>
-                                <div class="mt-2">Price: <span class="fw-bold">${{$book->getBookPrice() - ($book->getBookPrice() * 0.1)}}</span></div>
+                                <div class="mt-2">Price: <span class="fw-bold">${{number_format($book->getBookPrice() - ($book->getBookPrice() * 0.1), 2, '.','')}}</span></div>
                             </div>
                         </div>
                         <div class="d-flex fw-bold gap-3">

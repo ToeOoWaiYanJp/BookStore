@@ -18,7 +18,8 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->timestamp('last_active_at')->nullable();
-            $table->enum('role',['root','view','edit','full']);
+            $table->enum('role', ['root', 'view', 'edit', 'full']);
+            $table->boolean('banned')->default(false);
             $table->string('password');
             $table->timestamps();
         });

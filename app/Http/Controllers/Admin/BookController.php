@@ -18,6 +18,26 @@ class BookController extends Controller
     /**
      * Display a listing of the resource.
      */
+
+    public function __construct()
+    {
+        // Middleware only applied to these methods
+        $this->middleware('role:edit', [
+            'only' => [
+                'update',
+                'edit',
+                'getCategories',
+                'viewPDF'
+            ]
+        ]);
+        $this->middleware('role:full', [
+            'only' => [
+                'create',
+                'store',
+                'destroy',
+            ]
+        ]);
+    }
     public function index(Request $request)
     {
         if ($request->ajax()) {
@@ -55,6 +75,7 @@ class BookController extends Controller
      */
     public function create()
     {
+        $this->authorize(['role:full']);
         $authors = Author::all(['id', 'name']);
         $first_author = $authors->first();
         return view('Admin.Books.create', compact('authors', 'first_author'));
@@ -65,6 +86,7 @@ class BookController extends Controller
      */
     public function store(BookRequest $request): RedirectResponse
     {
+        $this->authorize(['role:full']);
         $validated = $request->validated();
         $validated['pdf'] = Image::makeImage('book/pdf', $request->pdf);
         $validated['image'] = Image::makeImage('book/cover', $request->image);
@@ -82,18 +104,11 @@ class BookController extends Controller
     }
 
     /**
-     * Display the specified resource.
-     */
-    public function show(Book $book)
-    {
-        //
-    }
-
-    /**
      * Show the form for editing the specified resource.
      */
     public function edit(Book $book)
     {
+        $this->authorize(['role:edit']);
         $authors = Author::all(['id', 'name']);
         $categories = $book->author->categories;
         return view('Admin.Books.edit', compact('authors', 'categories', 'book'));
@@ -104,6 +119,7 @@ class BookController extends Controller
      */
     public function update(BookRequest $request, Book $book)
     {
+        $this->authorize(['role:full']);
         $validated = $request->validated();
         if ($request->hasFile('pdf')) {
             $validated['pdf'] = Image::makeImage('book/pdf', $request->pdf);
@@ -116,7 +132,7 @@ class BookController extends Controller
         if (!empty($validated['promotion'])) {
             $validated['promotion'] = true;
         } else {
-            $validated['promotion'] = false;    
+            $validated['promotion'] = false;
             $validated['discount'] = 0;
         }
         $book->update($validated);
@@ -132,6 +148,7 @@ class BookController extends Controller
      */
     public function destroy(Book $book)
     {
+        $this->authorize(['role:full']);
         $book->categories()->detach();
         Image::deleteImage($book->image);
         Image::deleteImage($book->pdf);
@@ -148,8 +165,10 @@ class BookController extends Controller
         }
     }
 
-    public function getCategories(Request $request) {
-        $author = Author::where('id',$request->id)->first();
+    public function getCategories(Request $request)
+    {
+        $this->authorize(['role:edit']);
+        $author = Author::where('id', $request->id)->first();
         $categories = $author->categories->all();
         return response()->json(['categories' => $categories]);
     }

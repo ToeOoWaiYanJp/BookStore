@@ -69,5 +69,6 @@ class Kernel extends HttpKernel
         'guestAdmin' => \App\Http\Middleware\NotLoginAdmin::class,
         'updateOnlineStatus' => \App\Http\Middleware\updateOnlineStatus::class,
         'verifyEmail' =>  \App\Http\Middleware\VerifyEmail::class,
+        'role' => \App\Http\Middleware\Role::class,
     ];
 }

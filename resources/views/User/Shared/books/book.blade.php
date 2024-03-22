@@ -12,6 +12,7 @@
         </div>
         <div class="p-2 border-top">
             <h6 class="fw-bold">{{ $book->name }}</h6>
+            <p class="mb-0 text-muted">(By: {{$book->author->name}})</p>
             @if ($book->promotion)
                 <small class="text-success fw-bold"><del class="text-black-50 me-2">${{$book->price}}</del>${{ $book->price - (($book->discount / 100) * $book->price)   }}</small>
             @else

@@ -20,5 +20,34 @@
 
 @include('Admin.Shared.foot-link')
 @yield('script')
+<script>
+    @if (session()->has('unauthorized'))
+        Toast.fire({
+            icon: 'error',
+            title: `{{ session()->get('unauthorized') }}`
+        })
+    @endif
+
+    @if (session()->has('update'))
+        Toast.fire({
+            icon: 'success',
+            title: `{{ session()->get('update') }} updated successfully!`
+        })
+    @endif
+
+    @if (session()->has('create'))
+        Toast.fire({
+            icon: 'success',
+            title: `{{ session()->get('create') }} created successfully!`
+        })
+    @endif
+
+    @if (session()->has('delete'))
+        Toast.fire({
+            icon: 'success',
+            title: `{{ session()->get('delete') }} deleted successfully!`
+        })
+    @endif
+</script>
 
 </html>

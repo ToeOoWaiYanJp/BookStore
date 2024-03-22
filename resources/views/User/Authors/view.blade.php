@@ -72,7 +72,7 @@
                         <div class="col-4 p-1">
                             <div
                                 class="bg-warning bg-opacity-75 p-3 shadow-sm rounded author-details-head text-black-50 fw-bold h-100 d-flex flex-column justify-content-center">
-                                <span class="fs-3 d-block text-dark">0</span> Total Books Sold
+                                <span class="fs-3 d-block text-dark">{{ empty($totalBooksSold) ? "0" : $totalBooksSold }}</span> Total Books Sold
                             </div>
                         </div>
                     </div>

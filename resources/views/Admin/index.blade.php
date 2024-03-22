@@ -3,51 +3,49 @@
 @section('content')
     <div class="container-lg my-4">
         <div class="row row-gap-2">
-            <div class="col-sm-6 col-md-3 px-2 px-lg-4">
-                <div class="h-100 d-flex align-items-center gap-3 bg-primary bg-opacity-75 rounded px-5 py-4 shadow">
-                    <i class="fa-solid fa-user fs-1 me-1"></i>
+            <a href="{{route('admin.user.chart')}}" class="col-sm-6 col-md-3 px-2 px-lg-4 text-decoration-none text-dark">
+                <div class="h-100 d-flex align-items-center gap-3 bg-primary bg-opacity-75 rounded px-5 py-4 shadow text-decoration-none text-dark">
+                    <i class="fa-solid fa-user fs-1 me-1 text-decoration-none text-dark"></i>
                     <div>
-                        <h5 class="fw-bold">2330</h5>
-                        <span class="text-black-50 fw-bold">Users</span>
+                        <h5 class="fw-bold text-decoration-none text-dark">{{ $user_count }}</h5>
+                        <span class="text-black-50 fw-bold text-decoration-none text-dark">Users</span>
                     </div>
                 </div>
-            </div>
-            <div class="col-sm-6 col-md-3 px-2 px-lg-4">
-                <div class="h-100 d-flex align-items-center gap-3 bg-warning bg-opacity-75 rounded px-5 py-4 shadow">
-                    <i class="fa-solid fa-message fs-1 me-1"></i>
+            </a>
+            <a href="{{route('admin.review.chart')}}" class="col-sm-6 col-md-3 px-2 px-lg-4 text-decoration-none text-dark">
+                <div class="h-100 d-flex align-items-center gap-3 bg-warning bg-opacity-75 rounded px-5 py-4 shadow text-decoration-none text-dark">
+                    <i class="fa-solid fa-message fs-1 me-1 text-decoration-none text-dark"></i>
                     <div>
-                        <h5 class="fw-bold">5.5k</h5>
-                        <span class="text-black-50 fw-bold">Reviews</span>
+                        <h5 class="fw-bold text-decoration-none text-dark">{{ $review_count }}</h5>
+                        <span class="text-black-50 fw-bold text-decoration-none text-dark">Reviews</span>
                     </div>
                 </div>
-            </div>
-            <div class="col-sm-6 col-md-3 px-2 px-lg-4">
-                <div class="h-100 d-flex align-items-center gap-3 bg-danger bg-opacity-75 rounded px-5 py-4 shadow">
-                    <i class="fa-solid fa-chart-line fs-1 me-1"></i>
+            </a>
+            <a href="{{route('admin.books-sold.chart')}}" class="col-sm-6 col-md-3 px-2 px-lg-4 text-decoration-none text-dark">
+                <div class="h-100 d-flex align-items-center gap-3 bg-danger bg-opacity-75 rounded px-5 py-4 shadow text-decoration-none text-dark">
+                    <i class="fa-solid fa-chart-line fs-1 me-1 text-decoration-none text-dark"></i>
                     <div>
-                        <h5 class="fw-bold">112.1k</h5>
-                        <span class="text-black-50 fw-bold">Books sold</span>
+                        <h5 class="fw-bold text-decoration-none text-dark">{{ $books_sold }}</h5>
+                        <span class="text-black-50 fw-bold text-decoration-none text-dark">Books sold</span>
                     </div>
                 </div>
-            </div>
-            <div class="col-sm-6 col-md-3 px-2 px-lg-4">
-                <div class="h-100 d-flex align-items-center gap-3 bg-success bg-opacity-75 rounded px-5 py-4 shadow">
-                    <i class="fa-solid fa-clipboard-list fs-1 me-1"></i>
+            </a>
+            <a href="{{route('admin.order.chart')}}" class="col-sm-6 col-md-3 px-2 px-lg-4 text-decoration-none text-dark">
+                <div class="h-100 d-flex align-items-center gap-3 bg-success bg-opacity-75 rounded px-5 py-4 shadow text-decoration-none text-dark">
+                    <i class="fa-solid fa-clipboard-list fs-1 me-1 text-decoration-none text-dark"></i>
                     <div>
-                        <h5 class="fw-bold">32.5k</h5>
-                        <span class="text-black-50 fw-bold">Orders placed</span>
+                        <h5 class="fw-bold text-decoration-none text-dark">{{ $order_count }}</h5>
+                        <span class="text-black-50 fw-bold text-decoration-none text-dark">Orders placed</span>
                     </div>
                 </div>
-            </div>
+            </a>
         </div>
     </div>
     <div class="container-fluid">
         <div class="row row-gap-3">
             <div class="col-xxl-7 px-3 py-3 overflow-x-scroll">
-                <div class="d-flex align-items-center justify-content-between gap-2 mx-2 mb-2">
+                <div class="d-flex align-items-center justify-content-start gap-2 mx-2 mb-2">
                     <h5 class="fw-bold mb-0">Highest Selling Books</h5>
-                    <a href="#" class="btn fw-bold text-secondary">All Books<i
-                            class="fa-solid fa-angles-right align-middle ms-1"></i></a>
                 </div>
                 <table class="admin-table shadow rounded-4 bg-light w-100" style="min-width: 500px;">
                     <thead class="border-bottom border-dark-subtle text-center">
@@ -59,44 +57,29 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr class="border-bottom">
-                            <td>1</td>
-                            <td><img src="../img/book1.jpg" alt="" class="table-product-img"></td>
-                            <td>Percy Jackson: Sea of Monsters</td>
-                            <td>376</td>
-                        </tr>
-                        <tr class="border-bottom">
-                            <td>2</td>
-                            <td><img src="../img/book1.jpg" alt="" class="table-product-img"></td>
-                            <td>MST and its glory</td>
-                            <td>3243</td>
-                        </tr>
-                        <tr class="border-bottom">
-                            <td>3</td>
-                            <td><img src="../img/book1.jpg" alt="" class="table-product-img"></td>
-                            <td>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Cupiditate nemo laudantium
-                                repellendus maiores! Laboriosam, explicabo harum!</td>
-                            <td>37444</td>
-                        </tr>
-                        <tr class="border-bottom">
-                            <td>4</td>
-                            <td><img src="../img/book1.jpg" alt="" class="table-product-img"></td>
-                            <td>King Arthur meets Kyan Sitthar</td>
-                            <td>376</td>
-                        </tr>
-                        <tr class="border-bottom">
-                            <td>5</td>
-                            <td><img src="../img/book1.jpg" alt="" class="table-product-img"></td>
-                            <td>Ninjago: The Thunders of Drakk</td>
-                            <td>20000</td>
-                        </tr>
+                        @if (!empty($highestSoldBooks))
+                            @foreach ($highestSoldBooks as $book)
+                                <tr class="border-bottom">
+                                    <td class="text-center">{{ $book['id'] }}</td>
+                                    <td class="text-center"><img src="{{ $book['image'] }}" alt=""
+                                            class="table-product-img"></td>
+                                    <td class="text-center">
+                                        <div class="d-flex flex-column">
+                                            <p class="mb-0">{{ $book['name'] }}</p><small class="text-muted">By:
+                                                {{ $book['author'] }}</small>
+                                        </div>
+                                    </td>
+                                    <td class="text-center">{{ $book['total_sold'] }}</td>
+                                </tr>
+                            @endforeach
+                        @endif
                     </tbody>
                 </table>
             </div>
             <div class="col-xxl-5 px-3 py-3 overflow-x-scroll">
                 <div class="d-flex align-items-center justify-content-between gap-2 mx-2 mb-2">
                     <h5 class="fw-bold mb-0">Pending orders</h5>
-                    <a href="#" class="btn fw-bold text-secondary">All Orders<i
+                    <a href="{{ route('admin.order.index') }}" class="btn fw-bold text-secondary">All Orders<i
                             class="fa-solid fa-angles-right align-middle ms-1"></i></a>
                 </div>
                 <table class="admin-table shadow rounded-4 bg-light w-100 text-center" style="min-width: 400px;">
@@ -109,36 +92,16 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr class="border-bottom">
-                            <td>1</td>
-                            <td>Jack Wilder</td>
-                            <td><small>12-2-2023</small></td>
-                            <td class="text-center"><a href="#" class="btn btn-success">View</a></td>
-                        </tr>
-                        <tr class="border-bottom">
-                            <td>2</td>
-                            <td>Zack</td>
-                            <td><small>12-2-2023</small></td>
-                            <td class="text-center"><a href="#" class="btn btn-success">View</a></td>
-                        </tr>
-                        <tr class="border-bottom">
-                            <td>3</td>
-                            <td>Toe Oo</td>
-                            <td><small>12-2-2023</small></td>
-                            <td class="text-center"><a href="#" class="btn btn-success">View</a></td>
-                        </tr>
-                        <tr class="border-bottom">
-                            <td>4</td>
-                            <td>Aung Zay</td>
-                            <td><small>12-2-2023</small></td>
-                            <td class="text-center"><a href="#" class="btn btn-success">View</a></td>
-                        </tr>
-                        <tr class="border-bottom">
-                            <td>5</td>
-                            <td>Thu Lin Shan</td>
-                            <td><small>12-2-2023</small></td>
-                            <td class="text-center"><a href="#" class="btn btn-success">View</a></td>
-                        </tr>
+                        @if (isset($pendingOrders))
+                            @foreach ($pendingOrders as $order)
+                                <tr class="border-bottom">
+                                    <td>{{$order->id}}</td>
+                                    <td>{{$order->first_name. " " . $order->last_name }}</td>
+                                    <td><small>{{$order->created_at->diffForHumans()}}</small></td>
+                                    <td class="text-center"><a href="{{route('admin.order.index')}}" class="btn btn-success">View</a></td>
+                                </tr>
+                            @endforeach
+                        @endif
                     </tbody>
                 </table>
             </div>

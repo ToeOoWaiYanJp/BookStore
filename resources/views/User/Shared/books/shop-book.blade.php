@@ -7,6 +7,7 @@
             <div class="card-body mt-4 p-1 text-center">
                 <div class="d-flex flex-column gap-2 text-center mb-2">
                     <h6 class="card-title fw-bold">{{ $book->name }}</h6>
+                    <p class="mb-0 text-muted">(By: {{$book->author->name}})</p>
                     <small>Price -
                         @if ($book->promotion)
                             <strong class="text-success fw-bold"><del

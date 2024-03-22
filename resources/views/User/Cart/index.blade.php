@@ -2,7 +2,7 @@
 
 @section('content')
     <div class="container min-vh-100 my-4">
-        <div class="d-flex flex-column text-center">
+        <div class="d-flex flex-column text-center position-relative min-vh-100">
             <div class="border-bottom border-dark py-3 fw-bold d-none d-md-flex justify-content-md-around">
                 <div>Product</div>
                 <div>Name</div>
@@ -61,7 +61,7 @@
                     @endif
                 @endforeach
             @else
-                <div class="row p-3 align-items-center border-bottom">
+                <div class="row p-3 align-items-center border-bottom position-absolute top-50 start-50" style="transform: translate(-50%,-50%)">
                     <div>No items added to cart yet.</div>
                 </div>
             @endif
@@ -108,7 +108,7 @@
                 let total = $("#total").attr('val');
                 $.ajax({
                     type: 'POST',
-                    url: "http://localhost:8000/cart/update-quantity",
+                    url: "/cart/update-quantity",
                     data: {
                         item: item,
                         quantity: val,

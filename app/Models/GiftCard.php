@@ -20,4 +20,13 @@ class GiftCard extends Model
         'paid',
         'used'
     ];
+
+    public function from() {
+        $user = User::where('email',$this->from)->first();
+        if($user) {
+            return $user->username;
+        } else {
+            return $user->email;
+        }
+    }
 }

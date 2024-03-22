@@ -24,11 +24,12 @@ class Order extends Model
         'payment',
         'paid',
         'session_id',
-        'delivery_option'
+        'delivery_option',
+        'status'
     ];
 
     public function books() {
-        return $this->belongsToMany(Book::class)->withPivot('format', 'quantity');;
+        return $this->belongsToMany(Book::class)->withPivot('format', 'quantity','created_at');;
     }
 
     public function giftCards() {

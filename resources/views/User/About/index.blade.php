@@ -1,6 +1,6 @@
 @extends('User.Layout.master')
 
-@section('title','About Us')
+@section('title', 'About Us')
 
 @section('content')
     <div class="min-vh-100 container-fluid-lg p-0">
@@ -23,7 +23,7 @@
         <div class="container-fluid px-5 py-3">
             <h3 class="text-center fw-bold mb-4">Our Features</h3>
             <div class="row row-gap-3">
-                <div class="col-md-6 col-lg-3 mb-0 mb-lg-4">
+                <div class="feature-box col-md-6 col-lg-3">
                     <div
                         class="d-flex shadow-sm h-100 flex-column border-top border-2 p-3 border-warning align-items-center bg-white rounded">
                         <i class="fa-solid fa-truck fs-4 bg-warning p-3 rounded-circle mb-2"></i>
@@ -33,7 +33,7 @@
                             beatae dignissimos. Pariatur officiis dolorem amet in dicta!</small>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-3 mt-0 mt-lg-4">
+                <div class="feature-box col-md-6 col-lg-3">
                     <div
                         class="d-flex shadow-sm h-100 flex-column border-top border-2 p-3 border-info align-items-center bg-white rounded">
                         <i class="fa-solid fa-truck fs-4 bg-info p-3 rounded-circle mb-2"></i>
@@ -42,7 +42,7 @@
                             fugiat aliquam magnam asperiores. Officiis suscipit laborum fuga ea molestias.!</small>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-3 mb-0 mb-lg-4">
+                <div class="feature-box col-md-6 col-lg-3">
                     <div
                         class="d-flex shadow-sm h-100 flex-column border-top border-2 p-3 border-danger align-items-center bg-white rounded">
                         <i class="fa-solid fa-truck fs-4 bg-danger p-3 rounded-circle mb-2"></i>
@@ -52,7 +52,7 @@
                             beatae dignissimos. Pariatur officiis dolorem amet in dicta!</small>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-3 mt-0 mt-lg-4">
+                <div class="feature-box col-md-6 col-lg-3">
                     <div
                         class="d-flex shadow-sm h-100 flex-column border-top border-2 p-3 border-success align-items-center bg-white rounded">
                         <i class="fa-solid fa-truck fs-4 bg-success p-3 rounded-circle mb-2"></i>
@@ -220,6 +220,27 @@
                 </p>
             </div>
             <!-- Return policy section end -->
+
+            <!-- map start -->
+            <div class="row m-0 m-md-5">
+                <div class="col-md-6">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d777232.8531695551!2d-75.19169120604022!3d40.451679870103845!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c3d43e3b575e25%3A0x897a8b74837be5c9!2sBarnes%20%26%20Noble!5e0!3m2!1sen!2smm!4v1709396336862!5m2!1sen!2smm"
+                        style="width: 100%;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <div class="col-md-6">
+                    <h5 class="fw-bold fs-4 mb-3">Our Store Location</h5>
+                    <p class="text-secondary">
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Natus, aut? Obcaecati quibusdam delectus
+                        suscipit eveniet in laboriosam mollitia recusandae tempore commodi, corrupti ab at fugit quam
+                        voluptatum consequatur laborum rem sunt veniam? Dolore, suscipit! Sint qui ipsam reprehenderit
+                        commodi consequatur, aliquam voluptatibus. Aliquam perspiciatis dolores minus, quo architecto
+                        asperiores sapiente.
+                    </p>
+                </div>
+            </div>
+            <!-- map end -->
         </div>
     </div>
 @endsection
