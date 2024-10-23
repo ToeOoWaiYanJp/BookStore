@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
@@ -10,8 +11,9 @@ use Yajra\DataTables\Facades\DataTables;
 class CouponController extends Controller
 {
 
-    public function __construct() {
-        $this->middleware('role:full',[
+    public function __construct()
+    {
+        $this->middleware('role:full', [
             'only' => [
                 'destroy',
                 'store'
@@ -26,8 +28,19 @@ class CouponController extends Controller
             $coupons = array_filter($coupons, function ($coupon) {
                 return !empty($coupon->percent_off);
             });
-            $coupons = json_decode(json_encode($coupons));
             return DataTables::of($coupons)
+                ->editColumn('id', function ($e) {
+                    return $e->id;
+                })
+                ->editColumn('percent_off', function ($e) {
+                    return $e->percent_off;
+                })
+                ->editColumn('max_redemptions', function ($e) {
+                    return $e->max_redemptions;
+                })
+                ->editColumn('times_redeemed', function ($e) {
+                    return $e->times_redeemed;
+                })
                 ->editColumn('redeem_by', function ($e) {
                     return Carbon::parse($e->redeem_by)->diffForHumans();
                 })
@@ -45,7 +58,6 @@ class CouponController extends Controller
 
     public function destroy(Request $request)
     {
-        $this->authorize(['role:full']);
         $stripe = new \Stripe\StripeClient(env("STRIPE_SECRET_KEY"));
         $stripe->coupons->delete($request->get('code'));
         return response()->json(['code' => $request->get('code')]);
@@ -53,7 +65,6 @@ class CouponController extends Controller
 
     public function store(Request $request)
     {
-        $this->authorize(['role:full']);
         $stripe = new \Stripe\StripeClient(env("STRIPE_SECRET_KEY"));
         $coupons = $stripe->coupons->all()->data;
         foreach ($coupons as $coupon) {
@@ -82,6 +93,6 @@ class CouponController extends Controller
             'redeem_by' => Carbon::parse($request->redeem_by)->unix(),
         ]);
 
-        return redirect()->route('admin.coupon.index')->with('success', 'Coupon');
+        return redirect()->route('admin.coupon.index')->with('create', 'Coupon');
     }
 }

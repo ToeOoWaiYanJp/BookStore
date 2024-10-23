@@ -138,6 +138,7 @@ class ChartController extends Controller
         $books = $books->flatten()->unique(function ($book) {
             return $book['id'];
         });
+        
         if (isset($authorFilter)) {
             $books = $books->filter(function ($book) use ($authorFilter) {
                 return $book->author_id === $authorFilter;

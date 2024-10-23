@@ -55,7 +55,6 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
-        $this->authorize(['role:full']);
         $validated = $request->validate(['name' => 'required|unique:categories,name']);
         Category::create($validated);
         return redirect()->route('admin.category.index')->with('create', 'Category');
@@ -66,7 +65,6 @@ class CategoryController extends Controller
      */
     public function edit(Category $category)
     {
-        $this->authorize(['role:edit']);
         return view('Admin.Categories.view', compact('category'));
     }
 
@@ -75,7 +73,6 @@ class CategoryController extends Controller
      */
     public function update(Request $request, Category $category)
     {
-        $this->authorize(['role:edit']);
         $validated = $request->validate(['name' => "required|unique:categories,name,$category->name,name"]);
         $category->update($validated);
         return redirect()->route('admin.category.index')->with('update', 'Category');
@@ -86,7 +83,6 @@ class CategoryController extends Controller
      */
     public function destroy(Category $category)
     {
-        $this->authorize(['role:full']);
         $category->delete();
         return redirect()->route('admin.category.index')->with('delete', 'Category');
     }

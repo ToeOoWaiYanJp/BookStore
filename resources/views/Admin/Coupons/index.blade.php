@@ -118,6 +118,10 @@
                             },
                             success: function(resp) {
                                 $(".row_" + resp['code']).addClass('d-none');
+                                Toast.fire({
+                                    icon: 'success',
+                                    title: "Coupon!"
+                                })
                             },
                             error: function(e) {
                                 let errorMessage = e.responseJSON.message;

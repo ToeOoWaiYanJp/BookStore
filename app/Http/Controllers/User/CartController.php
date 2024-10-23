@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
+use App\Mail\GiftCardMail;
 use App\Models\Admin\Book;
 use App\Models\GiftCard;
 use App\Models\Notification;
@@ -11,7 +12,7 @@ use Carbon\Carbon;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
-use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Stripe\Checkout\Session;
 use Stripe\Customer;
 
@@ -48,14 +49,6 @@ class CartController extends Controller
             }
         }
         return view('User.Cart.index', compact('cart', 'subTotal'));
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
     }
 
     /**
@@ -156,23 +149,6 @@ class CartController extends Controller
                 return response()->json(['status' => true, 'increment' => true]);
             }
         }
-    }
-
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Book $book)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Book $book)
-    {
-        //
     }
 
     /**
@@ -297,6 +273,7 @@ class CartController extends Controller
                 }
                 if ($order->giftCards()->count() > 0) {
                     foreach ($order->giftCards as $giftCard) {
+                        Mail::to($giftCard->to)->send(new GiftCardMail($giftCard->code,$giftCard->from(),$giftCard->amount,$giftCard->description));
                         $giftCard->paid = true;
                         $giftCard->save();
                         $notificationData = [

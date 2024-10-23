@@ -62,6 +62,10 @@ Route::name('user.')->middleware(['updateOnlineStatus', 'verifyEmail'])->group(f
         Route::get('/checkout-details', [CartController::class, 'checkoutIndex'])->name('checkout.detail');
     });
 
+    //Get Banner Details
+
+    Route::post('/getBanner', [GiftCardController::class, 'getBanner'])->withoutMiddleware('verifyEmail');
+
     //Book 
 
     Route::name('book.')->prefix('book')->group(function () {

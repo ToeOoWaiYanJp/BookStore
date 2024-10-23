@@ -34,6 +34,7 @@ class Role
                 return $next($request);
             } else {
                 if ($request->ajax()) {
+                    dd("hello");
                     return response()->json([
                         'error' => 'Unauthorized',
                         'message' => 'You are not authorized to perform this action.'
@@ -58,5 +59,8 @@ class Role
         } else {
             return $next($request);
         }
+
+            // return $next($request);
+
     }
 }

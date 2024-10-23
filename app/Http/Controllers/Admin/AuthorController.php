@@ -76,7 +76,6 @@ class AuthorController extends Controller
      */
     public function store(AuthorRequest $request)
     {
-        $this->authorize(['role:full']);
         $validated = $request->validated();
         $validated['image'] = Image::makeImage('Authors', $request->image);
         $author = Author::create($validated);
@@ -91,7 +90,6 @@ class AuthorController extends Controller
      */
     public function edit(Author $author)
     {
-        $this->authorize(['role:edit']);
         $categories = Category::all();
         return view('Admin.Authors.view', compact('categories', 'author'));
     }
@@ -101,7 +99,6 @@ class AuthorController extends Controller
      */
     public function update(AuthorRequest $request, Author $author)
     {
-        $this->authorize(['role:edit']);
         $validated = $request->validated();
         $author->categories()->detach();
         if ($request->has('image')) {
@@ -120,7 +117,6 @@ class AuthorController extends Controller
      */
     public function destroy(Author $author)
     {
-        $this->authorize(['role:full']);
         $author->categories()->detach();
         Image::deleteImage($author->image);
         $books = $author->books;

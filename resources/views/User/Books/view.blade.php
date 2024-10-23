@@ -32,7 +32,7 @@
                 </div>
             </div>
         </div>
-        
+
         <div class="container-fluid my-5">
             <div class="row gap-4 gap-md-0 mb-5 justify-content-center">
                 <div class="col-md-5 col-xl-3 text-center">
@@ -70,9 +70,9 @@
                                 <div class="mt-2">Price: <span class="fw-bold">${{number_format($book->getBookPrice() - ($book->getBookPrice() * 0.1), 2, '.','')}}</span></div>
                             </div>
                         </div>
-                        <div class="d-flex fw-bold gap-3">
+                        <div class="d-flex fw-bold gap-3 flex-wrap">
                             @foreach ($book->categories->pluck('name') as $name)
-                                <small class="rounded-pill bg-warning px-3 py-2 shadow-sm">{{ $name }}</small>
+                                <small class="rounded-pill bg-warning px-3 py-2 shadow-sm text-nowrap">{{ $name }}</small>
                             @endforeach
                             <!-- <small class="rounded-pill bg-success px-3 py-2 shadow-sm"><i class="fa-solid fa-check"></i>Available</small> -->
                         </div>

@@ -10,7 +10,6 @@ const tooltipList = [...tooltipTriggerList].map(
 
 // tooltips end
 
-$(document).ready(function () {
 
   $(document).on('click', "#addWishList", function () {
     let book_id = $(this).attr('book_id');
@@ -183,4 +182,3 @@ $(document).ready(function () {
     let book_id = $(this).attr('book_id');
     $("#book_id").val(book_id);
   });
-})

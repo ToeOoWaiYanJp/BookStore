@@ -75,7 +75,7 @@
                         @error('categories')
                             <p class="text-danger">{{ $message }}</p>
                         @enderror
-                        <small class="d-block mt-3">Can't find it? <a href="{{route('admin.category.create')}}"
+                        <small class="d-block mt-3">Can't find it? <a href="{{route('admin.category.store')}}"
                                 class="text-decoration-none fw-bold">Add new category</a></small>
                     </div>
                 </div>

@@ -51,6 +51,10 @@ class Reviews extends Component
     {
         if (Auth::check()) {
             $this->validate(['rating' => 'required', 'description' => 'required']);
+            if ($this->book->reviews()->where('user_id', auth()->id())->exists()) {
+                $this->addError('description', 'You have already reviewed this book.'); // Add a Livewire error
+                return;
+            }
             $review = Review::create([
                 'user_id' => auth()->id(),
                 'rating' => $this->rating,

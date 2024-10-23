@@ -14,4 +14,8 @@ class Notification extends Model
         'message',
         'url'
     ];
+
+    public function User() {
+        return $this->belongsTo(User::class);
+    }
 }

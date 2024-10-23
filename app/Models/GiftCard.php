@@ -29,4 +29,5 @@ class GiftCard extends Model
             return $user->email;
         }
     }
+
 }
